@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\dashboard\ProductController;
+use App\Http\Controllers\dashboard\SettingController;
+use App\Http\Controllers\dashboard\ProfileController;
+use App\Http\Controllers\authentications\AuthController;
+use App\Http\Controllers\dashboard\UserManagementController;
+use App\Http\Controllers\dashboard\HomeController;
+
+
+// authentication
+Route::get('/login', [AuthController::class, 'login_view'])->name('login_view');
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/register', [AuthController::class, 'register_view'])->name('register_view');
+Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::get('/forgot-password', [AuthController::class, 'forgot_password_view'])->name('forgot_password_view');
+Route::post('/forgot-password', [AuthController::class, 'forgot_password'])->name('forgot_password');
+
+
+Route::group(['middleware' => ['auth']], function() {
+    Route::get('/', [HomeController::class, 'home_view'])->name('home');
+    Route::get('/profile', [ProfileController::class, 'profile_view'])->name('profile');
+    Route::post('/profile-update', [ProfileController::class, 'profile_update'])->name('profile_update');
+    Route::post('/password-update', [ProfileController::class, 'password_update'])->name('password_update');
+    Route::get('/setting', [SettingController::class, 'setting_view'])->name('setting');
+    Route::post('/setting-update', [SettingController::class, 'setting_update'])->name('setting_update');
+    
+    Route::group(['middleware' => 'admin'], function () {
+        Route::get('/user-list', [UserManagementController::class, 'user_list_view'])->name('user_list');
+        Route::get('/user-list/user-delete', [UserManagementController::class, 'user_delete'])->name('user_delete');
+        Route::get('/user-list/user-permit', [UserManagementController::class, 'user_permit'])->name('user_permit');
+    });
+
+    Route::get('/product-list', [ProductController::class, 'product_list_view'])->name('product_list');
+    Route::get('/product-add', [ProductController::class, 'product_add'])->name('product_add');
+    Route::get('/change-product-register-percent', [ProductController::class, 'change_product_register_percent'])->name('change_product_register_percent');
+    Route::post('/get-registered-products-count', [ProductController::class, 'get_registered_products_count'])->name('get_registered_products_count');
+    Route::get('/change-registering-status', [ProductController::class, 'change_registering_status'])->name('change_registering_status');
+
+});
+

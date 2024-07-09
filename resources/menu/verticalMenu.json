@@ -1,0 +1,51 @@
+{
+  "menu": [
+    {
+      "url": "/",
+      "name": "商品管理",
+      "icon": "menu-icon tf-icons bx bx-home-circle",
+      "slug": "",
+      "submenu": [
+        {
+          "url": "/product-list",
+          "name": "商品一覧",
+          "slug": "product_list"
+        },
+        {
+          "url": "/product-add",
+          "name": "商品追加",
+          "slug": "product_add"
+        },
+        {
+          "url": "/error-list",
+          "name": "エラーリスト",
+          "slug": "error-list"
+        },
+        {
+          "url": "/download-extension",
+          "name": "chrome拡張システムダウンロード",
+          "slug": "download-extension"
+        }
+      ]
+    },
+    {
+      "url": "/profile",
+      "name": "プロフィール",
+      "icon": "menu-icon tf-icons bx bx-user",
+      "slug": "profile"
+    },
+    {
+      "url": "/setting",
+      "name": "設定",
+      "icon": "menu-icon tf-icons bx bx-cog",
+      "slug": "setting"
+    },
+    {
+      "url": "/user-list",
+      "admin_only": "true",
+      "name": "ユーザー管理",
+      "icon": "menu-icon tf-icons bx bx-user",
+      "slug": "user_list"
+    }
+  ]
+}
