@@ -4,7 +4,7 @@
   <div class="app-brand demo">
     <a href="{{url('/')}}" class="app-brand-link">
       <span class="app-brand-logo demo">
-        <img src="{{asset('assets/img/rakukari-logo.png')}}" class="auth-logo" alt="LOGO" >
+        <img src="{{asset('assets/img/yahoorakukari-logo.png')}}" class="auth-logo" alt="LOGO" >
       </span>
     </a>
 

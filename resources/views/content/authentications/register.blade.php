@@ -1,6 +1,6 @@
 @extends('layouts/blankLayout')
 
-@section('title', 'Rakukari登録')
+@section('title', 'Yahoo_Rakukari登録')
 
 @section('page-style')
 <!-- Page -->
@@ -18,7 +18,7 @@
           <!-- Logo -->
           <div class="app-brand justify-content-center">
             <a href="{{url('/')}}" class="app-brand-link gap-2">
-              <img src="{{asset('assets/img/rakukari-logo.png')}}" class="auth-logo" alt="LOGO" >
+              <img src="{{asset('assets/img/yahoorakukari-logo.png')}}" class="auth-logo" alt="LOGO" >
             </a>
           </div>
           <!-- /Logo -->
@@ -30,7 +30,7 @@
             </div>
             <div class="mb-3">
               <label for="email" class="form-label">メールアドレス*</label>
-              <input type="text" class="form-control" id="email" name="email" value="{{old('email')}}" placeholder="info@rakukari.com">
+              <input type="text" class="form-control" id="email" name="email" value="{{old('email')}}" placeholder="info@yahoorakukari.com">
             </div>
             <div class="mb-3 form-password-toggle">
               <label class="form-label" for="password">パスワード*</label>
