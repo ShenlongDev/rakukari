@@ -26,9 +26,9 @@ return new class extends Migration
             $table->boolean('is_tracking')->default(false);
             $table->boolean('is_permitted')->default(false);
             $table->integer('register_number')->nullable();
-            $table->string('rakuten_token_one')->nullable();
-            $table->string('rakuten_token_two')->nullable();
-            $table->string('rakuten_token_three')->nullable();
+            $table->string('yahoo_token_one')->nullable();
+            $table->string('yahoo_token_two')->nullable();
+            $table->string('yahoo_token_three')->nullable();
             $table->boolean('is_registering')->default(false);
             $table->string('current_registering_file_name')->nullable();
             $table->integer('current_registering_product_count')->nullable();

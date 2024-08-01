@@ -1,6 +1,6 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'Rakukari')
+@section('title', 'Yahoo_Rakukari')
 
 @section('vendor-style')
 <link rel="stylesheet" href="{{asset('assets/vendor/libs/apex-charts/apex-charts.css')}}">
@@ -21,7 +21,7 @@
     <div class="d-flex justify-content-center" style="height:100vh; ">
         <h1 class="text-primary text-center home-text">
             <span style="font-weight: bold">
-                Rakukari
+                Yahoo-Rakukari
             </span>
             をご利用いただき、ありがとうございます。
         </h1>

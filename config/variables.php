@@ -1,5 +1,5 @@
 <?php
   // Variables
   return [
-    "APP_NAME" => "Rakukari",
+    "APP_NAME" => "Yahoo_Rakukari",
   ];
