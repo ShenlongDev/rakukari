@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('yahoo_token_one')->nullable();
             $table->string('yahoo_token_two')->nullable();
             $table->string('yahoo_token_three')->nullable();
-            $table->boolean('is_registering')->default(false);
+            $table->string('is_registering')->default('stop');
             $table->string('current_registering_file_name')->nullable();
             $table->integer('current_registering_product_count')->nullable();
             $table->string('reset_token')->nullable();

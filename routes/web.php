@@ -38,6 +38,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/change-product-register-percent', [ProductController::class, 'change_product_register_percent'])->name('change_product_register_percent');
     Route::post('/get-registered-products-count', [ProductController::class, 'get_registered_products_count'])->name('get_registered_products_count');
     Route::get('/change-registering-status', [ProductController::class, 'change_registering_status'])->name('change_registering_status');
+    Route::get('/save-file-information', [ProductController::class, 'save_file_information_to_register_product'])->name('save_file_information_to_register_product');
+
 
 });
 

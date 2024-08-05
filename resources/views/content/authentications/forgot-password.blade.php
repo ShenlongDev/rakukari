@@ -18,7 +18,7 @@
           <!-- Logo -->
           <div class="app-brand justify-content-center">
             <a href="{{url('/')}}" class="app-brand-link gap-2">
-              <img src="{{asset('assets/img/rakukari-logo.png')}}" class="auth-logo" alt="LOGO" >
+              <img src="{{asset('assets/img/yahoorakukari-logo.png')}}" class="auth-logo" alt="LOGO" >
             </a>
           </div>
           <!-- /Logo -->
@@ -27,7 +27,7 @@
           <form id="formAuthentication" class="mb-3" action="{{url('/')}}" method="GET">
             <div class="mb-3">
               <label for="email" class="form-label">メールアドレス</label>
-              <input type="text" class="form-control" id="email" name="email" placeholder="info@rakukari.com" autofocus>
+              <input type="text" class="form-control" id="email" name="email" placeholder="info@yahoorakukari.com" autofocus>
             </div>
             <button class="btn btn-primary d-grid w-100">送信</button>
           </form>
