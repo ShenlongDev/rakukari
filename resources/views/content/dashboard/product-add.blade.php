@@ -22,30 +22,30 @@
       <div class="d-flex align-items-end row">
         <div class="card-body">
             <h5 class="card-title text-primary card-page-title">商品追加</h5>
-            <div class="mb-3">
-                <input class="form-control d-none" type="file" id="csv_file" name="csv_file" accept=".csv">
-                <div class="csv-input-form">
-                    <span id="current_registering_file_name">csvファイルを選択してください。</span>
-                    <button class="csv-input-form-button btn btn-outline-primary">選択</button>
-                </div>
-            </div>
             <div class="mt-3">
                 <label class="setting-label" for="product-code">
                     製品コード
                 </label>
                 <div id="product-code" class="d-flex justify-content-start gap-3">
                     <div class="form-check">
-                        <input name="product-code-type" class="form-check-input" type="radio" value="asin" id="product-code-asin" />
+                        <input name="product-code-kind" class="form-check-input" type="radio" value="asin" id="product-code-asin" />
                         <label class="form-check-label" for="product-code-asin">
                             ASIN
                         </label>
                     </div>
                     <div class="form-check">
-                        <input name="product-code-type" class="form-check-input" type="radio" value="jan" id="product-code-jan" />
+                        <input name="product-code-kind" class="form-check-input" type="radio" value="jan" id="product-code-jan" />
                         <label class="form-check-label" for="product-code-jan">
                             JAN
                         </label>
                     </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <input class="form-control d-none" type="file" id="csv_file" name="csv_file" accept=".csv">
+                <div class="csv-input-form">
+                    <span id="current_registering_file_name">csvファイルを選択してください。</span>
+                    <button class="csv-input-form-button btn btn-outline-primary">選択</button>
                 </div>
             </div>
             <div class="mt-3">
@@ -83,17 +83,17 @@
                     </div>
                 </div>
                 <div class="mt-1 d-flex justify-content-end">
-                    <span id="new_registering_count">0</span> 件/ <span id="current_registering_product_count">0</span> 件
+                    <span id="new_registered_count">0</span> 件/ <span id="current_to_register_product_count">0</span> 件
                 </div>
             </div>            
             <div class="mt-5 d-flex flex-wrap justify-content-start align-items-center gap-3">
-                <button class="btn btn-outline-primary"  id="button_start_reigster_csv_data" onclick="onClickStartRegisterCSVDataHandle();">
+                <button class="btn btn-outline-primary"  id="button_start_register_csv_data" onclick="onClickStartRegisterCSVDataHandle();">
                     トラッキング登録
                 </button>
-                <button class="btn btn-outline-primary"  id="button_stop_register_csv_data" onclick="onClickStopRegisterCSVDataHandle();">
+                <button class="btn btn-outline-primary"  id="button_pause_register_csv_data" onclick="onClickPauseOrResumeRegisterCSVDataHandle();">
                     一時停止
                 </button>
-                <button class="btn btn-outline-primary" id="button_end_reigster_csv_data" onclick="onClickEndRegisterCSVDataHandle();">
+                <button class="btn btn-outline-primary" id="button_end_register_csv_data" onclick="onClickEndRegisterCSVDataHandle();">
                     処理終了
                 </button>
             </div>
@@ -110,18 +110,88 @@
     var user = <?php echo $user; ?>;
     var user_id = <?php echo $user->id; ?>;
 	var is_permitted = <?php echo $user["is_permitted"]; ?>;
-	var is_registering = <?php echo $user->is_registering; ?>;
+	var is_registering = "<?php echo $user->is_registering; ?>";
 	var registered_product_count = 0;
 	var new_csv_file_rows = [];
     var new_csv_file = '';
-    var site_url = "<?php echo env("APP_URL"); ?>";
-
+    // var site_url = "<?php echo env("APP_URL"); ?>";
+    var site_url = "http://localhost:32768";
+	
  
 	$(document).ready(function() {
         $('.csv-input-form').on('click', function(event) {
             let csv_file_input = $('#csv_file');
+            csv_file_input.value = "";
             csv_file_input.click();
         });
+
+
+        $('#csv_file').on('change', function(event) {
+
+            if(event.target.files.length == 0 ) {
+    			$('#current_registering_file_name').html("csvファイルを選択してください。");
+                return;
+            }
+            
+            new_csv_file = event.target.files[0];
+            var file_extension = new_csv_file.name.split(".").pop().toLowerCase();
+			var code_kind = $('input[name="product-code-kind"]:checked').val();
+
+            if(! code_kind) {
+				toastr.error('Select the code kind.');
+				return false;
+            }
+
+			if ($.inArray(file_extension, ["csv"]) === -1) {
+				toastr.error('CSVファイルを選択してください。');
+				return false;
+			}
+			var asinCheck = /^(B[\dA-Z]{9}|\d{9}(X|\d))$/;
+			var janCheck = /^(\d{13})?$/;
+
+            new_csv_file_rows = [];
+            if (new_csv_file !== undefined) {
+				reader = new FileReader();
+				reader.onload = function (event) {
+					var csv_file_content = event.target.result.split(/\n/);
+                    
+					if(code_kind == "asin") {							
+						for (const content_row of csv_file_content) {
+							let asin_code = content_row.split('"');
+
+							if (asinCheck.test(asin_code[1])) {
+								new_csv_file_rows.push(asin_code[1]);
+							} else {
+								toastr.error("無効な入力値が含まれています。")
+							}
+						}
+					} else {
+						for (const content_row of csv_file_content) {
+							let jan_code = parseFloat(content_row)
+							if (janCheck.test(jan_code)) {
+									new_csv_file_rows.push(jan_code);
+							} else {
+								toastr.error("無効な入力値が含まれています。")
+							}
+						}
+					}
+
+					if (asinCheck.test(new_csv_file_rows[0]) || janCheck.test(new_csv_file_rows[0]))  { 
+                        // //////////////////////////
+                    } else {
+                        new_csv_file_rows.shift(); 
+                    }
+                    
+                    if(new_csv_file_rows.length > 0) {                
+                        $('#button_start_register_csv_data').attr('disabled', false);
+                    }
+
+			        $('#current_registering_file_name').html(new_csv_file.name);
+					$('#current_to_register_product_count').html(new_csv_file_rows.length);
+				}
+				reader.readAsText(new_csv_file);
+			}
+        })
 
         $('#product_register_percent').on('change', function(event) {
             $.ajax({
@@ -134,20 +204,20 @@
         });
 
 
-		$('#button_start_reigster_csv_data').attr('disabled', true);
-		$('#button_stop_register_csv_data').attr('disabled', true);
-		$('#button_end_reigster_csv_data').attr('disabled', true);
+		$('#button_start_register_csv_data').attr('disabled', true);
+		$('#button_pause_register_csv_data').attr('disabled', true);
+		$('#button_end_register_csv_data').attr('disabled', true);
 
-		if (is_registering == 1) {
-			scanRefreshDatabase();
-			setInterval(scanRefreshDatabase, 5000);
-			$('#current_registering_file_name').html(user.current_registering_file_name);
-			$('#current_registering_product_count').html(user.current_registering_product_count);
-			$('.csv-input-form').attr('disabled', true);
-			$('#button_start_reigster_csv_data').attr('disabled', true);
-			$('#button_stop_register_csv_data').attr('disabled', false);
-			$('#button_end_reigster_csv_data').attr('disabled', false);
-		}
+		// if (is_registering == "register") {
+		// 	scanUpdatedDatabase();
+		// 	setInterval(scanUpdatedDatabase, 5000);
+		// 	$('#current_registering_file_name').html(user.current_registering_file_name);
+		// 	$('#current_to_register_product_count').html(user.current_registering_product_count);
+		// 	$('.csv-input-form').attr('disabled', true);
+		// 	$('#button_start_register_csv_data').attr('disabled', true);
+		// 	$('#button_pause_register_csv_data').attr('disabled', false);
+		// 	$('#button_end_register_csv_data').attr('disabled', false);
+		// }
 	});
 
     
@@ -184,7 +254,7 @@
 			var new_register_possible_csv_data = new_csv_file_rows;
 		}
  
-		$('#current_registering_product_count').html(new_register_possible_csv_data.length);
+		$('#current_to_register_product_count').html(new_register_possible_csv_data.length);
 
 		let new_csv_file_information = {
 			register_count: new_register_possible_csv_data.length,
@@ -197,27 +267,31 @@
 			data: new_csv_file_information
 		});
 
-		await changeRegisteringStatus(1);
+		await changeRegisteringStatus("register");
 
-		$.ajax({
-			url: `${site_url}/fmproxy/api/get_info`,
+		var start_register_product_response = await $.ajax({
+			url: `${site_url}/api/v1/yahoos/register_product`,
 			type: "post",
 			data: {
 				user_id: user_id,
-				code_kind: $('input[name="product-code-type"]:checked').val(),
+				code_kind: $('input[name="product-code-kind"]:checked').val(),
 				product_codes: JSON.stringify(new_register_possible_csv_data),
 			},
 		});
 
+		console.log(start_register_product_response)
+		// if(start_register_product_response) {
 
-		scanInterval = setInterval(scanRefreshDatabase, 500);
-        $('.csv-input-form').attr('disabled', true);
-        $('#button_start_reigster_csv_data').attr('disabled', true);
-        $('#button_stop_register_csv_data').attr('disabled', false);
-        $('#button_end_reigster_csv_data').attr('disabled', false);
+		// }
+
+		// scanInterval = setInterval(scanUpdatedDatabase, 500);
+        // $('.csv-input-form').attr('disabled', true);
+        // $('#button_start_register_csv_data').attr('disabled', true);
+        // $('#button_pause_register_csv_data').attr('disabled', false);
+        // $('#button_end_register_csv_data').attr('disabled', false);
 	};
 
-    async function scanRefreshDatabase() {
+    async function scanUpdatedDatabase() {
         $.ajax({
 			url: "./scan-database",
 			type: "get",

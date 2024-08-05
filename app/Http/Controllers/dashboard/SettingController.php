@@ -31,9 +31,9 @@ class SettingController extends Controller
     
     $updatedUser->product_min_price = $request['product_min_price'];
     $updatedUser->product_max_price = $request['product_max_price'];
-    $updatedUser->rakuten_token_one = $request['rakuten_token_one'];
-    $updatedUser->rakuten_token_two = $request['rakuten_token_two'];
-    $updatedUser->rakuten_token_three = $request['rakuten_token_three'];
+    $updatedUser->yahoo_token_one = $request['yahoo_token_one'];
+    $updatedUser->yahoo_token_two = $request['yahoo_token_two'];
+    $updatedUser->yahoo_token_three = $request['yahoo_token_three'];
     $updatedUser->save();
 
     return view('content.dashboard.setting', ['user' => $updatedUser]);

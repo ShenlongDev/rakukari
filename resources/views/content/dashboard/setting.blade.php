@@ -65,15 +65,15 @@
                 </div>
                 <hr class="mt-5">
                 <div class="mt-3">
-                    <label class="form-label" for="password-check">Rakuten API KEY</label>
+                    <label class="form-label" for="password-check">YahooShopping API KEY</label>
                     <div class="input-group input-group-merge">
-                        <input type="text" class="form-control" name="rakuten_token_one" value="{{ old('rakuten_token_one', $user->rakuten_token_one )}}" />
+                        <input type="text" class="form-control" name="yahoo_token_one" value="{{ old('yahoo_token_one', $user->yahoo_token_one )}}" />
                     </div>
                     <div class="mt-2 input-group input-group-merge">
-                        <input type="text" class="form-control" name="rakuten_token_two" value="{{ old('rakuten_token_two', $user->rakuten_token_two )}}" />
+                        <input type="text" class="form-control" name="yahoo_token_two" value="{{ old('yahoo_token_two', $user->yahoo_token_two )}}" />
                     </div>
                     <div class="mt-2 input-group input-group-merge">
-                        <input type="text" class="form-control" name="rakuten_token_three" value="{{ old('rakuten_token_three', $user->rakuten_token_three )}}" />
+                        <input type="text" class="form-control" name="yahoo_token_three" value="{{ old('yahoo_token_three', $user->yahoo_token_three )}}" />
                     </div>
                 </div>
                 <div class="mt-3 d-flex justify-content-end">

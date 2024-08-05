@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
-use App\Models\Product;
+use App\Models\YahooProduct;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -29,8 +29,8 @@ class UserManagementController extends Controller
   public function user_delete(Request $request)
   {
     User::destroy($request['user_id']) ;
-    $product_ids = Product::where('user_id', $request['userId'])->pluck('id');
-    Product::destroy($product_ids);
+    $product_ids = YahooProduct::where('user_id', $request['userId'])->pluck('id');
+    YahooProduct::destroy($product_ids);
     
     $users = User::all();
     return view('content.dashboard.user-list', ['users' => $users]);

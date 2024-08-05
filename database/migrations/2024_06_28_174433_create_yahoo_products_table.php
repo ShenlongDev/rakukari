@@ -11,22 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
+        Schema::create('yahoo_products', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->string('rakuten_img_url')->nullable();
+            $table->string('yahoo_img_url')->nullable();
             $table->string('product_name');
-            $table->string('code_kind')->nullable();
             $table->string('asin')->nullable();
             $table->string('jan')->nullable();
             $table->decimal('register_price', 10, 2)->nullable();
             $table->decimal('target_price', 10, 2)->nullable();
             $table->decimal('min_price', 10, 2)->nullable();
             $table->decimal('shipping_fee', 10, 2)->nullable();
-            $table->json('shop_list')->nullable();
+            $table->string('shop_url')->nullable();
             $table->boolean('status')->default(false);
             $table->boolean('is_mailed')->default(false);
-            $table->timestamp('update_time')->nullable();
             $table->timestamps();
 
             // Define foreign key constraint
