@@ -1,6 +1,6 @@
 @extends('layouts/blankLayout')
 
-@section('title', 'Yahoo_Rakukari登録')
+@section('title', 'YahooRaku登録')
 
 @section('page-style')
 <!-- Page -->
