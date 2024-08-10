@@ -4,7 +4,7 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\YahooProduct;
+use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Response;
@@ -15,7 +15,7 @@ class ProductController extends Controller
   public function product_list_view()
   {
     $user = Auth::user();
-    $products = YahooProduct::where('user_id', $user->id)
+    $products = Product::where('user_id', $user->id)
                         ->where('status', 1)
                         ->orderBy('id', 'desc')
                         ->paginate(50);
@@ -26,7 +26,7 @@ class ProductController extends Controller
   public function product_add()
   {
     $user = Auth::user();
-    $products = YahooProduct::where('user_id', $user->id)
+    $products = Product::where('user_id', $user->id)
                         ->where('status', 1)
                         ->orderBy('id', 'desc')
                         ->paginate(50);
@@ -45,7 +45,7 @@ class ProductController extends Controller
   public function get_registered_products_count(Request $request) {
 		$user = User::find(Auth::user()->id);
 
-    $registered_product_count = YahooProduct::where('user_id', $user->id)->count();
+    $registered_product_count = Product::where('user_id', $user->id)->count();
     
     return Response::json(['registered_product_count' => $registered_product_count], 200);
 	}

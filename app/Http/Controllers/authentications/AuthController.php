@@ -130,6 +130,8 @@ class AuthController extends Controller
     $data['email'] = $request['email'];
     $data['password'] = Hash::make($request['password']);
     $data['role'] = 'user';
+    $data['product_min_price'] = 2000;
+    $data['product_max_price'] = 10000;
     $user = User::create($data);
     $user->save();
 

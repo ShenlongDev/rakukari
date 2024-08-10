@@ -1,6 +1,6 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'Yahoo_Rakukari 商品追加')
+@section('title', 'YahooRaku 商品追加')
 
 @section('vendor-style')
 <link rel="stylesheet" href="{{asset('assets/vendor/libs/apex-charts/apex-charts.css')}}">
@@ -269,8 +269,8 @@
 
 		await changeRegisteringStatus("register");
 
-		var start_register_product_response = await $.ajax({
-			url: `${site_url}/api/v1/yahoos/register_product`,
+		$.ajax({
+			url: `${site_url}/api/amazon/register_product`,
 			type: "post",
 			data: {
 				user_id: user_id,
@@ -279,7 +279,6 @@
 			},
 		});
 
-		console.log(start_register_product_response)
 		// if(start_register_product_response) {
 
 		// }
