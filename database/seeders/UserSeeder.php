@@ -16,13 +16,19 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // DB::table('users')->insert([
-        //     'name' => 'Genki Nakamura',
-        //     'email' => 'topstar991122@gmail.com',
-        //     'password' => Hash::make("123"),
-        //     'role' => 'admin',
-        //     'is_permitted' => true
-        // ]);
+        DB::table('users')->insert([
+            'name' => 'Genki Nakamura',
+            'email' => 'topstar991122@gmail.com',
+            'password' => Hash::make("123"),
+            'role' => 'admin',
+            'yahoo_token_one' => 'dj00aiZpPWVsMHpxandsWkxSayZzPWNvbnN1bWVyc2VjcmV0Jng9OTE-',
+            'yahoo_token_two' => 'dj00aiZpPXp1Q3JOMGYyVXZ3TCZzPWNvbnN1bWVyc2VjcmV0Jng9NDM-',
+            'yahoo_token_three' => 'dj00aiZpPUFGYjdaU1VKWXVCUyZzPWNvbnN1bWVyc2VjcmV0Jng9ODQ-',
+            'rakuten_app_id' => '1014749376056201361',
+            'is_permitted' => true,
+            'product_min_price' => 2000,
+            'product_max_price' => 10000, 
+        ]);
 
 
         $stringArray = [
