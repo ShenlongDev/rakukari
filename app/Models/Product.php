@@ -19,8 +19,11 @@ class Product extends Model
         'jan',
         'register_price',
         'target_price',
+        'yahoo_price',
+        'rakuten_price',
         'product_price_with_shipping_fee',
-        'shop_url',
+        'yahoo_shop_url',
+        'rakuten_shop_url',
         'status',
         'is_mailed',
     ];
