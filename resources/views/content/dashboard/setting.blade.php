@@ -76,6 +76,12 @@
                         <input type="text" class="form-control" name="yahoo_token_three" value="{{ old('yahoo_token_three', $user->yahoo_token_three )}}" />
                     </div>
                 </div>
+                <div class="mt-3">
+                    <label class="form-label" for="password-check">Rakuten APP ID</label>
+                    <div class="input-group input-group-merge">
+                        <input type="text" class="form-control" name="rakuten_app_id" value="{{ old('rakuten_app_id', $user->rakuten_app_id )}}" />
+                    </div>
+                </div>
                 <div class="mt-3 d-flex justify-content-end">
                     <button type="submit" id="password-submit" class="btn btn-primary d-grid">
                         更新

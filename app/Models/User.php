@@ -36,6 +36,7 @@ class User extends Authenticatable
         'yahoo_token_one',
         'yahoo_token_two',
         'yahoo_token_three',
+        'rakuten_app_id',
         'is_registering',
         'current_registering_file_name',
         'current_registering_product_count',

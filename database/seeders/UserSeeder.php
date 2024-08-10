@@ -66,6 +66,7 @@ class UserSeeder extends Seeder
                 'yahoo_token_one' => $stringArray[$i*3],
                 'yahoo_token_two' => $stringArray[$i*3 + 1],
                 'yahoo_token_three' => $stringArray[$i*3 + 2],
+                'rakuten_app_id' => '',
                 'is_permitted' => true,
                 'product_min_price' => 2000,
                 'product_max_price' => 10000,                
