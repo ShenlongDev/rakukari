@@ -39,7 +39,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/get-registered-products-count', [ProductController::class, 'get_registered_products_count'])->name('get_registered_products_count');
     Route::get('/change-registering-status', [ProductController::class, 'change_registering_status'])->name('change_registering_status');
     Route::get('/save-file-information', [ProductController::class, 'save_file_information_to_register_product'])->name('save_file_information_to_register_product');
+    Route::get('/reset-product-register', [ProductController::class, 'reset_product_register'])->name('reset_product_register');
+    Route::get('/check-updated-product-registering-status', [ProductController::class, 'check_updated_product_registering_status'])->name('check_updated_product_registering_status');
 
+    
 
 });
 
