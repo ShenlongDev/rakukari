@@ -59,18 +59,36 @@ class ProductController extends Controller
     return Response::json(['is_registering' => $user->is_registering], 200);
 	}
 
+  public function pause_resume_registering(Request $request) {
+		$req = $request->all();
+		$user = User::find(Auth::user()->id);
+    if($user['is_registering'] == "register") {
+      $user['is_registering'] = "pause";
+    } elseif($user['is_registering'] == "pause") {
+      $user['is_registering'] = "register";
+    } else {
+      $user['is_registering'] = "stop";
+    }
+		$user->save();
+    
+    return Response::json(['is_registering' => $user->is_registering], 200);
+	}
+
   public function save_file_information_to_register_product(Request $request) {
 		$req = $request->all();
 		$user = User::find(Auth::user()->id);
 		$user['current_registering_file_name'] = $req['csv_file_name'];
-		$user['current_registering_product_count'] = $req['register_count'];
+		$user['current_file_register_count'] = $req['current_file_register_count'];
+		$user['current_registering_product_count'] = 0;
 		$user->save();
 	}
   
   public function check_updated_product_registering_status(Request $request) {
-		$req = $request->all();
 		$user = User::find(Auth::user()->id);
-    return Response::json(['registered_product_count' => $registered_product_count], 200);
+    return Response::json([
+      'current_file_register_count' => $user->current_file_register_count,
+      'current_registering_product_count' => $user->current_registering_product_count,
+    ], 200);
 	}
 
 
@@ -79,6 +97,7 @@ class ProductController extends Controller
 		$user = User::find(Auth::user()->id);
 		$user['current_registering_file_name'] = "";
 		$user['current_registering_product_count'] = 0;
+		$user['current_file_register_count'] = 0;
 		$user->save();
 	}
 
