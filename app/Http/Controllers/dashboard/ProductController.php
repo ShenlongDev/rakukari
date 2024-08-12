@@ -55,7 +55,6 @@ class ProductController extends Controller
 		$user = User::find(Auth::user()->id);
 		$user['is_registering'] = $req['is_registering'];
 		$user->save();
-    
     return Response::json(['is_registering' => $user->is_registering], 200);
 	}
 
@@ -102,8 +101,6 @@ class ProductController extends Controller
 	}
 
 
-
-
   public function alert_with_mail(Request $request) {
     $res = $request->all();
     $user = User::find($res['user_id']);
@@ -147,8 +144,6 @@ class ProductController extends Controller
 
     $product->register_price = $new_register_price;
     $product->target_price = round($new_register_price * $user->product_register_percent / 100);
-    
-    // Save the updated product
     $product->save();
 
     return response()->json(['success' => 'Email sent and product updated successfully']);

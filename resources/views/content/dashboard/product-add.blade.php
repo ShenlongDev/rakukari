@@ -304,23 +304,7 @@
 
 				if (percent == 100) {
 					clearInterval(scanInterval);
-					try {
-						$.ajax({
-							url: "./reset-product-register",
-							type: "get",
-							success: function(_response) {
-								toastr.success( `登録が完了しました。`);
-								$('.csv-input-form').attr('disabled', false);
-								$('#button_start_register_csv_data').attr('disabled', false);
-								$('#button_pause_register_csv_data').attr('disabled', true);
-								$('#button_end_register_csv_data').attr('disabled', true);
-								setTimeout(function() { location.href = './product-list'; }, 2000);
-							}
-						});
-					} catch (error) {
-						console.log(error);
-					}
-
+					resetProductRegister();
 				}
 			}			
 		});
@@ -348,8 +332,33 @@
 			});
 		} catch (error) {
 			console.log(error);
+		}	
+	}
+
+	async function onClickEndRegisterCSVDataHandle() {
+		await changeRegisteringStatus('stop');
+		await resetProductRegister();
+		location.href = './product-add'; 
+	}
+
+
+	async function resetProductRegister() {
+		try {
+			$.ajax({
+				url: "./reset-product-register",
+				type: "get",
+				success: function(_response) {
+					toastr.success( `登録が完了しました。`);
+					$('.csv-input-form').attr('disabled', false);
+					$('#button_start_register_csv_data').attr('disabled', false);
+					$('#button_pause_register_csv_data').attr('disabled', true);
+					$('#button_end_register_csv_data').attr('disabled', true);
+					setTimeout(function() { location.href = './product-list'; }, 2000);
+				}
+			});
+		} catch (error) {
+			console.log(error);
 		}
-		
 	}
 
     async function changeRegisteringStatus(status) {
@@ -360,7 +369,6 @@
 				is_registering : status
 			}
 		});
-
     }
     
     
