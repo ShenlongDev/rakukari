@@ -36,7 +36,7 @@
 
                 // Inject the form into the target element
                 const inject = 
-                    `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
+                    `<form target="_blank" method="get" action="http://localhost:8000/direct-price-update">
                         <div class="form-group">
                             <label for="titles">🥰YAHOORAKU🥰${email}</label>
                             <div style="margin-top: 10px;">
@@ -46,8 +46,8 @@
                             </div>
                             <input type="hidden" name="email" value="${email}" />
                             <input type="hidden" name="jan" value="${jan}" />
-                            <input type="hidden" name="yahoo_price" value="${yahoo_price}" />
-                            <input type="hidden" name="shop-url" value="${yahoo_shop_url}" />
+                            <input type="hidden" name="register_price" value="${yahoo_price}" />
+                            <input type="hidden" name="yahoo_shop_url" value="${yahoo_shop_url}" />
                             <div style="margin-top: 10px;">
                                 <button type="submit" style="background:#3630a3;color:white;">トラッキング登録</button>
                             </div>
@@ -87,17 +87,17 @@
 
                     // Inject the form into the product detail element
                     const inject = 
-                        `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
+                        `<form target="_blank" method="get" action="http://localhost:8000/direct-price-update">
                             <div class="form-group">
                                 <label for="titles">🥰YAHOORAKU🥰${email}</label>
                                 <div style="margin-top: 10px;">
-                                    <label for="target-price">目標価格</label>
-                                    <input type="number" class="form-control" id="target-price" name="target-price" placeholder="1000" style="width: 150px !important;" />
+                                    <label for="target_price">目標価格</label>
+                                    <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
                                     円になったら通知する
                                 </div>
                                 <input type="hidden" name="email" value="${email}" />
                                 <input type="hidden" name="jan" value="${jan}" />
-                                <input type="hidden" name="rakuten_price" value="${rakuten_price}" />
+                                <input type="hidden" name="register_price" value="${rakuten_price}" />
                                 <input type="hidden" name="rakuten_shop_url" value="${rakuten_shop_url}" />
                                 <div style="margin-top: 10px;">
                                     <button type="submit" style="background:#3630a3;color:white;">トラッキング登録</button>

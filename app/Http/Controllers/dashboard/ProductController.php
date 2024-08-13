@@ -156,6 +156,40 @@ class ProductController extends Controller
 		return view('content.dashboard.product-error',  compact('products'));
   }
 
+
+  
+	public function direct_price_update(Request $request) {
+		$user = User::where('email', $request['email'])->first();
+		if ($user->is_permitted == 0) {
+			return redirect()->route('login');
+		}
+
+		$product = Product::where('user_id', $user['id'])->where('jan', $request['jan'])->first();
+		if ($product == null) {
+      return;
+		}
+
+		$product->user_id = $user['id'];
+		// $product->product_img_url = $request['product_img_url'];
+		// $product->product_name = $request['product_name'];
+		// $product->asin = null;
+		// $product->jan = $request['jan'];
+		$product->register_price = $request['register_price'];
+		$product->target_price = $request['target_price'];
+
+    if($request('shop_type') == "yahoo") {
+      $product->yahoo_shop_url = "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3546031&pid=888145296&vc_url='" . urlencode($request['yahoo_shop_url']);
+    } 
+    if($request('shop_type') == "rakuten") {
+      $product->yahoo_shop_url = $request['rakuten_shop_url'];
+    } 
+
+		$product->save();
+
+		return redirect()->route('product_list');
+	}
+
+
   public function download_extension() {
 		$zip = new ZipArchive();
 		$file = 'google_extension/popup/popup.js';
@@ -207,10 +241,11 @@ class ProductController extends Controller
                                 <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
                                 円になったら通知する
                             </div>
+                            <input type="hidden" name="shop_type" value="yahoo" />
                             <input type="hidden" name="email" value="${email}" />
                             <input type="hidden" name="jan" value="${jan}" />
-                            <input type="hidden" name="yahoo_price" value="${yahoo_price}" />
-                            <input type="hidden" name="shop-url" value="${yahoo_shop_url}" />
+                            <input type="hidden" name="register_price" value="${yahoo_price}" />
+                            <input type="hidden" name="yahoo_shop_url" value="${yahoo_shop_url}" />
                             <div style="margin-top: 10px;">
                                 <button type="submit" style="background:#3630a3;color:white;">トラッキング登録</button>
                             </div>
@@ -254,13 +289,14 @@ class ProductController extends Controller
                             <div class="form-group">
                                 <label for="titles">🥰YAHOORAKU🥰${email}</label>
                                 <div style="margin-top: 10px;">
-                                    <label for="target-price">目標価格</label>
-                                    <input type="number" class="form-control" id="target-price" name="target-price" placeholder="1000" style="width: 150px !important;" />
+                                    <label for="target_price">目標価格</label>
+                                    <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
                                     円になったら通知する
                                 </div>
+                                <input type="hidden" name="shop_type" value="rakuten" />
                                 <input type="hidden" name="email" value="${email}" />
                                 <input type="hidden" name="jan" value="${jan}" />
-                                <input type="hidden" name="rakuten_price" value="${rakuten_price}" />
+                                <input type="hidden" name="register_price" value="${rakuten_price}" />
                                 <input type="hidden" name="rakuten_shop_url" value="${rakuten_shop_url}" />
                                 <div style="margin-top: 10px;">
                                     <button type="submit" style="background:#3630a3;color:white;">トラッキング登録</button>
@@ -295,5 +331,6 @@ class ProductController extends Controller
 			echo 'Failed!';
 		}
 	}
+
 
 }
