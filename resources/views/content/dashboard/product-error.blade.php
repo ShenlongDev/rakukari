@@ -37,7 +37,7 @@
       <div class="d-flex align-items-end row">
         <div class="card-body">
           <h5 class="card-title text-primary card-page-title">エラーリスト</h5>
-          <div class="table-responsive text-nowrap">
+          <div class="table-responsive text-nowrap custom-horizontal-scroll">
             @if ( $products->isEmpty())
                 <p>No prodcut</p>
             @else

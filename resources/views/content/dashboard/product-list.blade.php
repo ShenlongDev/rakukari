@@ -40,7 +40,7 @@
       <div class="d-flex align-items-end row">
         <div class="card-body">
           <h5 class="card-title text-primary card-page-title">商品リスト</h5>
-          <div class="table-responsive text-nowrap">
+          <div class="table-responsive text-nowrap custom-horizontal-scroll">
           
           @if ( $products->isEmpty())
             <p>No prodcut</p>
@@ -55,17 +55,17 @@
                 </th>
                 <th style="width: 20px; text-align: center;">No</th>
                 <th style="width: 100px; text-align: center;">商品画像</th>
-                <th style="width: 250px; text-align: center;"><a href="" style="color: #212529;">商品名</th>
+                <th style="width: 250px; text-align: center;">商品名</th>
                 <th style="width: 100px; text-align: center;">ASIN</th>
                 <th style="width: 100px; text-align: center;">JAN</th>
-                <th style="width: 50px; text-align: center;"><a href="" style="color: #212529;">登録時<br/>価格</th>
-                <th style="width: 50px; text-align: center;"><a href="" style="color: #212529;">目標価格</th>
-                <th style="width: 50px; text-align: center;"><a href="" style="color: #212529;">価格 <br> YAHOO<br>RAKUTEN</th>
+                <th style="width: 50px; text-align: center;">登録時<br/>価格</th>
+                <th style="width: 50px; text-align: center;">目標価格</th>
+                <th style="width: 50px; text-align: center;">価格 <br> YAHOO<br>RAKUTEN</th>
                 <th style="width: 50px; text-align: center;">下落率 <br> YAHOO<br>RAKUTEN</th>
-                <th style="width: 100px; text-align: center;"><a href="" style="color: #212529;">更新時間</th>
+                <th style="width: 100px; text-align: center;">更新時間</th>
               </tr>
             </thead>
-            <tbody class="table-border-bottom-0">
+            <tbody class="table-border-bottom-0 product-text-size">
                 @foreach($products as $idx => $product)
                   <tr data-productId="{{$product['id']}}">
                     <td>
