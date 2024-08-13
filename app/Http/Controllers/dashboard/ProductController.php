@@ -24,6 +24,25 @@ class ProductController extends Controller
 
     $sort = $request->sort ?? "";
     $type = $request->type ?? "";
+
+    $keyword = $request->keyword ?? "";
+
+    if($keyword != "") {
+      $k = explode(' ', $request->keyword);
+		
+      for ($i = 0; $i < count($k); $i++) {
+        $GLOBALS['pattern'] = '%'.$k[$i].'%';
+        $products = Product::where('user_id', $user->id)
+                ->where('status', 1)
+                ->where(function($query) {
+                  $query->where('product_name', 'like', $GLOBALS['pattern'])
+                        ->orWhere('jan', 'like', $GLOBALS['pattern'])
+                        ->orWhere('asin', 'like', $GLOBALS['pattern']);
+                })
+                ->paginate(50);
+      }
+  		return view('content.dashboard.product-list',  ['user' => $user, 'products' => $products,  ]);
+    }
     
     if($sort == ""){
       $products = Product::where('user_id', $user->id)
