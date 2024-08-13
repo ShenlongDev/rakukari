@@ -48,7 +48,7 @@
                   <th style="width: 250px; text-align: center;">商品名</th>
                   <th style="width: 100px; text-align: center;">ASIN</th>
                   <th style="width: 100px; text-align: center;">JAN</th>
-                  <th style="width: 100px; text-align: center;"><a href="" style="color: #212529;">更新時間</th>
+                  <th style="width: 100px; text-align: center;">更新時間</th>
                 </tr>
               </thead>
               <tbody class="table-border-bottom-0">

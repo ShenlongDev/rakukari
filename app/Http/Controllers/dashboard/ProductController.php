@@ -14,7 +14,7 @@ use ZipArchive;
 
 class ProductController extends Controller
 {
-  public function product_list_view()
+  public function product_list_view(Request $request)
   {
     $user = Auth::user();
     $products = Product::where('user_id', $user->id)
@@ -22,7 +22,23 @@ class ProductController extends Controller
                         ->orderBy('id', 'desc')
                         ->paginate(50);
 
-		return view('content.dashboard.product-list',  compact('user', 'products'));
+    $sort = $request->sort ?? "";
+    $type = $request->type ?? "";
+    
+    if($sort == ""){
+      $products = Product::where('user_id', $user->id)
+        ->where('status', 1)
+        ->orderBy('id', 'desc')
+        ->paginate(50);
+
+    }else {			
+      $products = Product::where('user_id', $user->id)
+        ->where('status', 1)
+        ->orderBy($type, $sort)
+        ->paginate(50);
+    }
+
+		return view('content.dashboard.product-list',  ['user' => $user, 'products' => $products,'sort' => $sort, 'type' => $type ]);
   }
 
   public function product_add()

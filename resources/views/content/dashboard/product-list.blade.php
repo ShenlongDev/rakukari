@@ -55,14 +55,14 @@
                 </th>
                 <th style="width: 20px; text-align: center;">No</th>
                 <th style="width: 100px; text-align: center;">商品画像</th>
-                <th style="width: 250px; text-align: center;">商品名</th>
+                <th style="width: 250px; text-align: center;"><a href="{{ url('/product-list?type=product_name&sort=') . $sort }}" >商品名</a></th>
                 <th style="width: 100px; text-align: center;">ASIN</th>
                 <th style="width: 100px; text-align: center;">JAN</th>
-                <th style="width: 50px; text-align: center;">登録時<br/>価格</th>
-                <th style="width: 50px; text-align: center;">目標価格</th>
+                <th style="width: 50px; text-align: center;"><a href="{{ url('/product-list?type=register_price&sort=') . $sort }}" >登録時<br/>価格</a></th>
+                <th style="width: 50px; text-align: center;"><a href="{{ url('/product-list?type=target_price&sort=') . $sort }}" >目標価格</a></th>
                 <th style="width: 50px; text-align: center;">価格 <br> YAHOO<br>RAKUTEN</th>
                 <th style="width: 50px; text-align: center;">下落率 <br> YAHOO<br>RAKUTEN</th>
-                <th style="width: 100px; text-align: center;">更新時間</th>
+                <th style="width: 100px; text-align: center;"><a href="{{ url('/product-list?type=updated_at&sort=') . $sort }}" >更新時間</a></th>
               </tr>
             </thead>
             <tbody class="table-border-bottom-0 product-text-size">
