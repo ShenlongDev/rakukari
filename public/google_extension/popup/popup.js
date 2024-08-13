@@ -36,7 +36,7 @@
 
                 // Inject the form into the target element
                 const inject = 
-                    `<form target="_blank" method="get" action="http://localhost:8000/direct-price-update">
+                    `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
                         <div class="form-group">
                             <label for="titles">🥰YAHOORAKU🥰${email}</label>
                             <div style="margin-top: 10px;">
@@ -44,6 +44,7 @@
                                 <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
                                 円になったら通知する
                             </div>
+                            <input type="hidden" name="shop_type" value="yahoo" />
                             <input type="hidden" name="email" value="${email}" />
                             <input type="hidden" name="jan" value="${jan}" />
                             <input type="hidden" name="register_price" value="${yahoo_price}" />
@@ -87,7 +88,7 @@
 
                     // Inject the form into the product detail element
                     const inject = 
-                        `<form target="_blank" method="get" action="http://localhost:8000/direct-price-update">
+                        `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
                             <div class="form-group">
                                 <label for="titles">🥰YAHOORAKU🥰${email}</label>
                                 <div style="margin-top: 10px;">
@@ -95,6 +96,7 @@
                                     <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
                                     円になったら通知する
                                 </div>
+                                <input type="hidden" name="shop_type" value="rakuten" />
                                 <input type="hidden" name="email" value="${email}" />
                                 <input type="hidden" name="jan" value="${jan}" />
                                 <input type="hidden" name="register_price" value="${rakuten_price}" />

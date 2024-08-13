@@ -41,14 +41,19 @@
         <div class="card-body">
           <div>
             <h5 class="card-title text-primary card-page-title">商品リスト</h5>
-            <form action="{{route('product_list')}}" method="get">
-              <div class="d-flex justify-content-end gap-3">
-                <input type="text" class="form-control form-control-sm" placeholder="検索" name="keyword" />
-                <button type="submit" style="width:50px;" class="btn btn-primary">
-                  <i class="bx bx-search"></i>
-                </button>
-              </div>
-            </form>
+            <div class="d-flex justify-content-between gap-3">
+              <button type="submit" style="width:80px;" class="btn btn-danger" onclick="delete_selected_products()">
+                削除
+              </button>
+              <form action="{{route('product_list')}}" method="get">
+                <div class="d-flex justify-content-end gap-3">
+                  <input type="text" class="form-control" placeholder="検索" name="keyword" />
+                  <button type="submit" style="width:50px;" class="btn btn-primary">
+                    <i class="bx bx-search"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
 
           <div class="table-responsive text-nowrap custom-horizontal-scroll">
@@ -60,7 +65,7 @@
                 <tr>
                   <th style="width: 20px;" >
                     <div class="form-check">
-                      <input class="form-check-input" style="width:20px; height:20px" type="checkbox" value="" checked="">
+                      <input class="form-check-input" style="width:20px; height:20px" type="checkbox" id="select-all" name="select-all" >
                     </div>
                   </th>
                   <th style="width: 20px; text-align: center;">No</th>
@@ -81,7 +86,6 @@
                       <td>
                         <div class="i check-info d-inline">
                           <input type="checkbox" class="form-check-input" id="{{ 'select-'.$product['id'] }}" name="{{ 'select-'.$product['id'] }}" />
-                          <label for="{{ 'select-'.$product['id'] }}"></label>
                         </div>
                       </td>
                       <td style="text-align: center;">
@@ -145,7 +149,91 @@
     </div>
   </div>
 </div>
+<script src="{{ asset(mix('assets/vendor/libs/jquery/jquery.js')) }}"></script>
 <script>
+   
+  let selected_products = [];
+  let all_products = [];
 
+  $(document).ready(function() {
+			
+			$.ajax({
+				url: './get-all-products',
+				headers: {
+					'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+				},
+				type: 'post',
+				success: function(response) {
+					for (let product of response.products) {
+						all_products.push(product.id);
+					}
+				}
+			});
+
+			if (localStorage.getItem('is_all') == 1) {
+				let products = $('input[id^=select-]');
+				for (let i = 1; i < products.length; i++) {
+					products[i].checked = true;
+				}
+				$('input[id="select-all"]').prop('checked', true);
+				selected_products = all_products;
+			}
+
+			$('#select-all').on('click', function(event) {
+				if (event.target.checked) {
+					selected_products = all_products;
+					let items = $('input[id^=select-]');
+					for (let i = 1; i < items.length;  i++) {
+						items[i].checked = true;
+					}
+					localStorage.setItem('is_all', 1);
+				} else {
+					selected_products = [];
+					$('input[id ^= select-]').prop('checked', false);
+					localStorage.setItem('is_all', 0);
+				}
+			});
+
+			$('input[id ^= select-]').on('click', event => {
+				if (event.target.id != 'select-all') {
+					let _id = parseInt(event.target.id.replace('select-', ''));
+					let pos = selected_products.indexOf(_id);
+					if (pos == -1) {
+						selected_products.push(_id);
+					} else {
+						selected_products.splice(pos, 1);
+					}
+				}
+			});
+
+		});
+
+
+  function  delete_selected_products() {
+    if (selected_products.length == 0) {
+      toastr.error('削除するデータを選択してください！');
+      return;
+    }
+
+    if (window.confirm('本当にデータを削除しますか?')) {
+      toastr.info('削除操作が進行中です。少々お待ちください。');
+      $.ajax({
+        url: './delete-products',
+        type: 'post',
+        headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        data: {
+          product_ids: JSON.stringify(selected_products)
+        },
+        success: function(response) {
+          localStorage.setItem('is_all', 0);
+          $('input[id="select-all"]').prop('checked', false);
+          location.href = './product-list';
+          toastr.success('データは正常に削除されました。');
+        }
+      });
+    }
+  };
 </script>
 @endsection

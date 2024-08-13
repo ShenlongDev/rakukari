@@ -60,6 +60,23 @@ class ProductController extends Controller
 		return view('content.dashboard.product-list',  ['user' => $user, 'products' => $products,'sort' => $sort, 'type' => $type ]);
   }
 
+  public function get_all_products() {
+		$user = Auth::user();
+		$products = Product::select('id')->where('user_id', $user->id)->where('status', 1)->get();
+		
+    return Response::json(['products' => $products], 200);
+	}
+
+  public function delete_products(Request $request) {
+		$product_ids = json_decode($request['product_ids']);
+
+    foreach(array_chunk($product_ids, 500) as $chunked_array) {
+			Product::whereIn('id', $chunked_array)->delete();
+		};
+    
+    return Response::json(200);
+	}
+
   public function product_add()
   {
     $user = Auth::user();
