@@ -8,6 +8,8 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Response;
+use ZipArchive;
+
 
 
 class ProductController extends Controller
@@ -26,12 +28,7 @@ class ProductController extends Controller
   public function product_add()
   {
     $user = Auth::user();
-    $products = Product::where('user_id', $user->id)
-                        ->where('status', 1)
-                        ->orderBy('id', 'desc')
-                        ->paginate(50);
-
-		return view('content.dashboard.product-add',  compact('user', 'products'));
+		return view('content.dashboard.product-add',  compact('user'));
   }
 
   public function change_product_register_percent(Request $request) {
@@ -55,6 +52,20 @@ class ProductController extends Controller
 		$user = User::find(Auth::user()->id);
 		$user['is_registering'] = $req['is_registering'];
 		$user->save();
+    return Response::json(['is_registering' => $user->is_registering], 200);
+	}
+
+  public function pause_resume_registering(Request $request) {
+		$req = $request->all();
+		$user = User::find(Auth::user()->id);
+    if($user['is_registering'] == "register") {
+      $user['is_registering'] = "pause";
+    } elseif($user['is_registering'] == "pause") {
+      $user['is_registering'] = "register";
+    } else {
+      $user['is_registering'] = "stop";
+    }
+		$user->save();
     
     return Response::json(['is_registering' => $user->is_registering], 200);
 	}
@@ -63,8 +74,263 @@ class ProductController extends Controller
 		$req = $request->all();
 		$user = User::find(Auth::user()->id);
 		$user['current_registering_file_name'] = $req['csv_file_name'];
-		$user['current_registering_product_count'] = $req['register_count'];
+		$user['current_file_register_count'] = $req['current_file_register_count'];
+		$user['current_registering_product_count'] = 0;
 		$user->save();
 	}
+  
+  public function check_updated_product_registering_status(Request $request) {
+		$user = User::find(Auth::user()->id);
+    return Response::json([
+      'current_file_register_count' => $user->current_file_register_count,
+      'current_registering_product_count' => $user->current_registering_product_count,
+    ], 200);
+	}
+
+
+  public function reset_product_register(Request $request) {
+		$req = $request->all();
+		$user = User::find(Auth::user()->id);
+		$user['current_registering_file_name'] = "";
+		$user['current_registering_product_count'] = 0;
+		$user['current_file_register_count'] = 0;
+		$user->save();
+	}
+
+
+  public function alert_with_mail(Request $request) {
+    $res = $request->all();
+    $user = User::find($res['user_id']);
+    
+    if (!$user) {
+      return response()->json(['error' => 'User not found'], 404);
+    }
+    
+    $product = Product::where('user_id', $user->id)
+                      ->where('jan', $res['product_code'])
+                      ->first();
+    
+    if (!$product) {
+        return response()->json(['error' => 'Product not found'], 404);
+    }
+    
+    $product->is_mailed = 1;
+
+    $details = [
+        'email' => $user->email,
+        'name' => $user->name,
+        'product_name' => $product->product_name,
+        'register_price' => $product->register_price,
+        'target_price' => $product->target_price,
+        'yahoo_price' => $product->yahoo_price,
+        'rakuten_price' => $product->rakuten_price,
+        'product_price_with_shipping_fee' => $product->product_price_with_shipping_fee,
+        'yahoo_shop_url' => $product->yahoo_shop_url,
+        'rakuten_shop_url' => $product->rakuten_shop_url,
+        'asin' => $product->asin,
+    ];
+
+    // Mail::to($details['email'])
+    //     ->send(new \App\Mail\AlertMail($details));
+
+    if ($product->product_price_with_shipping_fee == 0) {
+        $new_register_price = $product->rakuten_price;
+    } else {
+        $new_register_price = min($product->product_price_with_shipping_fee, $product->rakuten_price);
+    }
+
+    $product->register_price = $new_register_price;
+    $product->target_price = round($new_register_price * $user->product_register_percent / 100);
+    $product->save();
+
+    return response()->json(['success' => 'Email sent and product updated successfully']);
+  }
+
+  public function product_error_view()  {
+    $user = Auth::user();
+    $products = Product::where('user_id', $user->id)
+                        ->where('status', 0)
+                        ->orderBy('id', 'desc')
+                        ->paginate(50);
+
+		return view('content.dashboard.product-error',  compact('products'));
+  }
+
+
+  
+	public function direct_price_update(Request $request) {
+		$user = User::where('email', $request['email'])->first();
+		if ($user->is_permitted == 0) {
+			return redirect()->route('login');
+		}
+
+		$product = Product::where('user_id', $user['id'])->where('jan', $request['jan'])->first();
+		if ($product == null) {
+      return;
+		}
+
+		$product->user_id = $user['id'];
+		// $product->product_img_url = $request['product_img_url'];
+		// $product->product_name = $request['product_name'];
+		// $product->asin = null;
+		// $product->jan = $request['jan'];
+		$product->register_price = $request['register_price'];
+		$product->target_price = $request['target_price'];
+
+    if($request('shop_type') == "yahoo") {
+      $product->yahoo_shop_url = "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3546031&pid=888145296&vc_url='" . urlencode($request['yahoo_shop_url']);
+    } 
+    if($request('shop_type') == "rakuten") {
+      $product->yahoo_shop_url = $request['rakuten_shop_url'];
+    } 
+
+		$product->save();
+
+		return redirect()->route('product_list');
+	}
+
+
+  public function download_extension() {
+		$zip = new ZipArchive();
+		$file = 'google_extension/popup/popup.js';
+		$current = file_get_contents($file);
+    
+    $current = '
+        // Add event listener for Yahoo product registration
+        document.getElementById("yahoo_product").addEventListener("click", () => {
+            chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+                chrome.scripting.executeScript({
+                    target: { tabId: tabs[0].id },
+                    function: yahoo_product_information_register
+                });
+            });
+        });
+
+        // Add event listener for Rakuten product registration
+        document.getElementById("rakuten_product").addEventListener("click", () => {
+            chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+                chrome.scripting.executeScript({
+                    target: { tabId: tabs[0].id },
+                    function: rakuten_product_information_register
+                });
+            });
+        });
+
+        // Function to handle Yahoo product registration
+        function yahoo_product_information_register() {
+            const email = "' . Auth::user()->email . '";
+
+            // Attempt to retrieve Yahoo product details
+            const janElement = document.getElementById("itm_cat");
+            const priceElement = document.getElementsByClassName("elPriceNumber")[0];
+            const urlElement = document.querySelector(\'meta[property="og:url"]\');
+
+            // Check if all necessary elements exist before proceeding
+            if (janElement && priceElement && urlElement) {
+                const jan = janElement.innerHTML.match(/\d{13}/)?.[0];
+                const yahoo_price = priceElement.innerHTML.replace(/,/g, "");
+                const yahoo_shop_url = urlElement.content;
+
+                // Inject the form into the target element
+                const inject = 
+                    `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
+                        <div class="form-group">
+                            <label for="titles">🥰YAHOORAKU🥰${email}</label>
+                            <div style="margin-top: 10px;">
+                                <label for="target_price">目標価格</label>
+                                <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
+                                円になったら通知する
+                            </div>
+                            <input type="hidden" name="shop_type" value="yahoo" />
+                            <input type="hidden" name="email" value="${email}" />
+                            <input type="hidden" name="jan" value="${jan}" />
+                            <input type="hidden" name="register_price" value="${yahoo_price}" />
+                            <input type="hidden" name="yahoo_shop_url" value="${yahoo_shop_url}" />
+                            <div style="margin-top: 10px;">
+                                <button type="submit" style="background:#3630a3;color:white;">トラッキング登録</button>
+                            </div>
+                        </div>
+                    </form>`;
+
+                const target = document.getElementById("prcdsp");
+                if (target) {
+                    target.innerHTML += inject;
+                } else {
+                    console.error("Target element for injection not found.");
+                }
+            } else {
+                console.error("Required elements for Yahoo product registration not found.");
+            }
+        }
+
+        // Function to handle Rakuten product registration
+        function rakuten_product_information_register() {
+            const email = "' . Auth::user()->email . '";
+
+            // Attempt to retrieve Rakuten product details
+            const productDetailElement = document.getElementsByClassName("product-details--1NZnP")[0];
+            const productDescriptionElement = document.getElementsByClassName("product-description--3QgVB")[0];
+
+            if (productDetailElement && productDescriptionElement) {
+                const jan = productDescriptionElement.getElementsByClassName("text-display--1Iony")[4]?.innerHTML.match(/\d{13}/)?.[0];
+                let rakuten_price = productDetailElement.getElementsByClassName("value--3Z7Nj")[0]?.innerHTML;
+
+                const newProductListElement = document.querySelectorAll("div[style=\'border:1px solid #ebebeb;border-radius:4px\']")[0];
+                const cheapProductElement = newProductListElement?.getElementsByClassName("spacer--xFAdr full-width--2JiOP")[0];
+                const productButtonListElement = cheapProductElement?.getElementsByClassName("button-section--VJoXW")[0];
+                const rakuten_shop_url = productButtonListElement?.getElementsByClassName("button--3SNaj size-xs--2qQUS")[0]?.href;
+
+                if (jan && rakuten_price && rakuten_shop_url) {
+                    rakuten_price = rakuten_price.replace(/,/g, "");
+
+                    // Inject the form into the product detail element
+                    const inject = 
+                        `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
+                            <div class="form-group">
+                                <label for="titles">🥰YAHOORAKU🥰${email}</label>
+                                <div style="margin-top: 10px;">
+                                    <label for="target_price">目標価格</label>
+                                    <input type="number" class="form-control" id="target_price" name="target_price" placeholder="1000" style="width: 150px !important;" />
+                                    円になったら通知する
+                                </div>
+                                <input type="hidden" name="shop_type" value="rakuten" />
+                                <input type="hidden" name="email" value="${email}" />
+                                <input type="hidden" name="jan" value="${jan}" />
+                                <input type="hidden" name="register_price" value="${rakuten_price}" />
+                                <input type="hidden" name="rakuten_shop_url" value="${rakuten_shop_url}" />
+                                <div style="margin-top: 10px;">
+                                    <button type="submit" style="background:#3630a3;color:white;">トラッキング登録</button>
+                                </div>
+                            </div>
+                        </form>`;
+
+                    productDetailElement.innerHTML += inject;
+                } else {
+                    console.error("Required elements for Rakuten product registration not found.");
+                }
+            } else {
+                console.error("Required elements for Rakuten product details not found.");
+            }
+        }
+    ';
+
+		file_put_contents($file, $current);
+
+		$tmp_file = 'assets/google_extension.zip';
+		if ($zip->open($tmp_file,  ZipArchive::CREATE)) {
+			$zip->addFile('google_extension/popup/popup.html', 'popup/popup.html');
+			$zip->addFile('google_extension/popup/popup.js', 'popup/popup.js');
+			$zip->addFile('google_extension/manifest.json', 'manifest.json');
+			$zip->addFile('google_extension/default.png', 'default.png');
+			$zip->close();
+			header('Content-disposition: attachment; filename=yahoo_raku_tracking_ext.zip');
+			header('Content-type: application/zip');
+			header('Encoding: UTF-8');
+			readfile($tmp_file);
+		} else {
+			echo 'Failed!';
+		}
+	}
+
 
 }

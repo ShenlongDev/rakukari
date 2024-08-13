@@ -25,13 +25,13 @@ return new class extends Migration
             $table->string('ng_keyword')->nullable();
             $table->boolean('is_tracking')->default(false);
             $table->boolean('is_permitted')->default(false);
-            $table->integer('register_number')->nullable();
             $table->string('yahoo_token_one')->nullable();
             $table->string('yahoo_token_two')->nullable();
             $table->string('yahoo_token_three')->nullable();
             $table->string('rakuten_app_id')->nullable();
             $table->string('is_registering')->default('stop');
             $table->string('current_registering_file_name')->nullable();
+            $table->integer('current_file_register_count')->nullable();
             $table->integer('current_registering_product_count')->nullable();
             $table->string('reset_token')->nullable();
             $table->timestamp('email_verified_at')->nullable();

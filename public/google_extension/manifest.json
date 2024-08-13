@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Web Page Content Sender",
+  "description": "Capture web page content and send it to an API.",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "default.png",
+      "48": "default.png",
+      "128": "default.png"
+    }
+  },
+  "icons": {
+    "16": "default.png",
+    "48": "default.png",
+    "128": "default.png"
+  },
+  "host_permissions": ["<all_urls>"]
+}

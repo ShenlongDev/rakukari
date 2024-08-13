@@ -22,7 +22,7 @@
       <div class="d-flex align-items-end row">
         <div class="card-body">
           <h5 class="card-title text-primary card-page-title">ユーザー管理</h5>
-          <div class="table-responsive text-nowrap">
+          <div class="table-responsive text-nowrap custom-horizontal-scroll">
             <table class="table table-striped">
                 <thead>
                   <tr>

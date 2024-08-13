@@ -15,6 +15,24 @@
 @endsection
 
 
+<?php 
+	if(empty($_GET['sort'])){
+		$sort = "asc";
+	}else if($_GET['sort'] == "asc") {
+		$sort = "desc";
+	}else {
+		$sort = "asc";
+	}
+
+	if(empty($_GET['type'])) {
+		$type = 'updated_at';
+	} else {
+		$type = $_GET['type'];
+	}
+	
+?>
+
+
 @section('content')
 <div class="row">
   <div class="col-lg-12 mb-4 order-0">
@@ -22,46 +40,95 @@
       <div class="d-flex align-items-end row">
         <div class="card-body">
           <h5 class="card-title text-primary card-page-title">商品リスト</h5>
-          <div class="table-responsive text-nowrap">
-            <table class="table">
-              <thead class="table-light">
-                <tr>
-                  <th rowspan="1" colspan="1" style="width: 20px;" >
-                    <div class="form-check">
-                      <input class="form-check-input" style="width:20px; height:20px" type="checkbox" value="" checked="">
-                    </div>
-                  </th>
-                  <th rowspan="1" colspan="1" style="width: 20px;">No</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;">商品画像</th>
-                  <th rowspan="1" colspan="1" style="width: 250px;"><a href="" style="color: #212529;">商品名</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;">ASIN</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;">JAN</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;"><a href="" style="color: #212529;">登録時<br/>価格</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;"><a href="" style="color: #212529;">目標価格</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;"><a href="" style="color: #212529;">現在価格</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;">下落率</th>
-                  <th rowspan="1" colspan="1" style="width: 100px;"><a href="" style="color: #212529;">更新時間</th>
-                </tr>
-              </thead>
-              <tbody class="table-border-bottom-0">
-                @if ( $products->isEmpty())
-                  <p>No prodcut</p>
-                @else
-                  @foreach($products as $item)
-                    <tr data-productId="{{$item['id']}}">
-                      <td rowspan="1" colspan="1">
-                        <div class="icheck-info d-inline">
-                          <input type="checkbox" id="{{ 'select-'.$item['id'] }}" name="{{ 'select-'.$item['id'] }}" />
-                          <label for="{{ 'select-'.$item['id'] }}"></label>
-                        </div>
-                      </td>
-                      <td rowspan="1" colspan="1">{{$item['updated_time']}}</td>
-                    </tr>
-                  @endforeach
-                @endif
-
-              </tbody>
-            </table>
+          <div class="table-responsive text-nowrap custom-horizontal-scroll">
+          
+          @if ( $products->isEmpty())
+            <p>No prodcut</p>
+          @else  
+          <table class="table">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 20px;" >
+                  <div class="form-check">
+                    <input class="form-check-input" style="width:20px; height:20px" type="checkbox" value="" checked="">
+                  </div>
+                </th>
+                <th style="width: 20px; text-align: center;">No</th>
+                <th style="width: 100px; text-align: center;">商品画像</th>
+                <th style="width: 250px; text-align: center;">商品名</th>
+                <th style="width: 100px; text-align: center;">ASIN</th>
+                <th style="width: 100px; text-align: center;">JAN</th>
+                <th style="width: 50px; text-align: center;">登録時<br/>価格</th>
+                <th style="width: 50px; text-align: center;">目標価格</th>
+                <th style="width: 50px; text-align: center;">価格 <br> YAHOO<br>RAKUTEN</th>
+                <th style="width: 50px; text-align: center;">下落率 <br> YAHOO<br>RAKUTEN</th>
+                <th style="width: 100px; text-align: center;">更新時間</th>
+              </tr>
+            </thead>
+            <tbody class="table-border-bottom-0 product-text-size">
+                @foreach($products as $idx => $product)
+                  <tr data-productId="{{$product['id']}}">
+                    <td>
+                      <div class="i check-info d-inline">
+                        <input type="checkbox" class="form-check-input" id="{{ 'select-'.$product['id'] }}" name="{{ 'select-'.$product['id'] }}" />
+                        <label for="{{ 'select-'.$product['id'] }}"></label>
+                      </div>
+                    </td>
+                    <td style="text-align: center;">
+                      {{($products->currentPage() - 1)* 50 + $idx + 1}}
+                    </td>
+                    <td>
+                      <img src="{{$product['product_img_url']}}" alt="{{$product['product_name']}}" style="width: 100px; height:100px" >
+                    </td>
+                    <td>
+                      <p style="width: 200px; white-space: normal; text-align: center;">
+                        {{$product['product_name']}}
+                      </p>
+                    </td>
+                    <td style="text-align: center;">
+                      {{$product['asin']}}
+                    </td>
+                    <td style="text-align: center;">
+                      {{$product['jan']}}
+                    </td>
+                    <td style="text-align: center;">
+                      ￥{{ (int)$product['register_price']}}
+                    </td>
+                    <td style="text-align: center;">
+                      ￥{{ (int)$product['target_price']}}
+                    </td>
+                    <td style="text-align: center;">
+                      {{ (int)$product['yahoo_price'] ?? 'NA' }}
+                      <br>
+                      {{ (int)$product['rakuten_price'] ?? 'NA' }}
+                    </td>
+                    <td style="text-align: center;">
+                      @if($product['register_price'] != 0)
+                        @if($product['yahoo_price'] != 0)
+                          {{round((($product['register_price'] - $product['yahoo_price']) / $product['register_price'] * 100), 2)}}%
+                        @else
+                          NA
+                        @endif
+                        <br>
+                        @if($product['rakuten_price'] != 0)
+                          {{round((($product['register_price'] - $product['rakuten_price']) / $product['register_price'] * 100), 2)}}%
+                        @else
+                          NA
+                        @endif
+                      @else
+                        NA
+                      @endif
+                    </td>
+                    <td style="text-align: center;">
+                        {{ \Carbon\Carbon::parse($product['updated_at'])->format('Y-m-d') }} <br>
+                        {{ \Carbon\Carbon::parse($product['updated_at'])->format('H:i:s') }}  
+                    </td>
+                  </tr>
+                @endforeach
+            </tbody>
+          </table>
+          @endif
+          @if (count($products)) {{ $products->onEachSide(1)->links('content.dashboard.pagination')->with(['type' => $type, 'sort' => $sort]) }} @endif
           </div>
         </div>
       </div>
