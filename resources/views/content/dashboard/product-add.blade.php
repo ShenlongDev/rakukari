@@ -210,16 +210,16 @@
 		$('#button_pause_register_csv_data').attr('disabled', true);
 		$('#button_end_register_csv_data').attr('disabled', true);
 
-		// if (is_registering == "register") {
-		// 	checkUpdatedProductRegisterStatus();
-		// 	setInterval(checkUpdatedProductRegisterStatus, 5000);
-		// 	$('#current_registering_file_name').html(user.current_registering_file_name);
-		// 	$('#current_to_register_product_count').html(user.current_registering_product_count);
-		// 	$('.csv-input-form').attr('disabled', true);
-		// 	$('#button_start_register_csv_data').attr('disabled', true);
-		// 	$('#button_pause_register_csv_data').attr('disabled', false);
-		// 	$('#button_end_register_csv_data').attr('disabled', false);
-		// }
+		if (is_registering == "register") {
+			checkUpdatedProductRegisterStatus();
+			setInterval(checkUpdatedProductRegisterStatus, 1000);
+			$('#current_registering_file_name').html(user.current_registering_file_name);
+			$('#current_to_register_product_count').html(user.current_registering_product_count);
+			$('.csv-input-form').attr('disabled', true);
+			$('#button_start_register_csv_data').attr('disabled', true);
+			$('#button_pause_register_csv_data').attr('disabled', false);
+			$('#button_end_register_csv_data').attr('disabled', false);
+		}
 	});
 
     
@@ -296,9 +296,17 @@
 				'Accept': 'application/json'
 			},
 			type: "get",
-			success: function(response) {				
-				const percent = Math.floor(response.current_registering_product_count / response.current_file_register_count * 100);
-				
+			success: function(response) {	
+				let percent = '';			;
+				if(response.current_file_register_count == 0) {
+					clearInterval(scanInterval);
+					resetProductRegister();
+					percent = 100;
+				} else {
+					percent = Math.floor(response.current_registering_product_count / response.current_file_register_count * 100);
+				}
+
+				$('#new_registered_count').html(response.current_registering_product_count);
 				$('#current_product_registering_percent').html(percent + '%');
 				$('#progress-bar').css('width', percent + '%');
 
@@ -362,7 +370,7 @@
 	}
 
     async function changeRegisteringStatus(status) {
-		$.ajax({
+		await $.ajax({
 			url: '/change-registering-status',
 			type: 'get',
 			data: {
