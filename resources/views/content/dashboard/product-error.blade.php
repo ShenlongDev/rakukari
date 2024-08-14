@@ -39,7 +39,7 @@
           <h5 class="card-title text-primary card-page-title">エラーリスト</h5>
           <div class="table-responsive text-nowrap custom-horizontal-scroll">
             @if ( $products->isEmpty())
-                <p>No prodcut</p>
+            <p class="mt-3 text-center">表示する商品がありません。</p>
             @else
             <table class="table">
               <thead class="table-light">

@@ -229,10 +229,10 @@ class ProductController extends Controller
 		$product->register_price = $request['register_price'];
 		$product->target_price = $request['target_price'];
 
-    if($request('shop_type') == "yahoo") {
+    if($request['shop_type'] == "yahoo") {
       $product->yahoo_shop_url = "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3546031&pid=888145296&vc_url='" . urlencode($request['yahoo_shop_url']);
     } 
-    if($request('shop_type') == "rakuten") {
+    if($request['shop_type'] == "rakuten") {
       $product->yahoo_shop_url = $request['rakuten_shop_url'];
     } 
 
