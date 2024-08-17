@@ -47,7 +47,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/download-extension', [ProductController::class, 'download_extension'])->name('download_extension');
     
     Route::get('/direct-price-update', [ProductController::class, 'direct_price_update'])->name('direct_price_update');
-
-
+    Route::get('/search-product', [ProductController::class, 'search_product'])->name('search_product');
+    Route::post('/get-all-products', [ProductController::class, 'get_all_products'])->name('get_all_products');
+    Route::post('/delete-products', [ProductController::class, 'delete_products'])->name('delete_products');
 });
 

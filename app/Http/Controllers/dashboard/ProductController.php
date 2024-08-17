@@ -14,7 +14,7 @@ use ZipArchive;
 
 class ProductController extends Controller
 {
-  public function product_list_view()
+  public function product_list_view(Request $request)
   {
     $user = Auth::user();
     $products = Product::where('user_id', $user->id)
@@ -22,8 +22,60 @@ class ProductController extends Controller
                         ->orderBy('id', 'desc')
                         ->paginate(50);
 
-		return view('content.dashboard.product-list',  compact('user', 'products'));
+    $sort = $request->sort ?? "";
+    $type = $request->type ?? "";
+
+    $keyword = $request->keyword ?? "";
+
+    if($keyword != "") {
+      $k = explode(' ', $request->keyword);
+		
+      for ($i = 0; $i < count($k); $i++) {
+        $GLOBALS['pattern'] = '%'.$k[$i].'%';
+        $products = Product::where('user_id', $user->id)
+                ->where('status', 1)
+                ->where(function($query) {
+                  $query->where('product_name', 'like', $GLOBALS['pattern'])
+                        ->orWhere('jan', 'like', $GLOBALS['pattern'])
+                        ->orWhere('asin', 'like', $GLOBALS['pattern']);
+                })
+                ->paginate(50);
+      }
+  		return view('content.dashboard.product-list',  ['user' => $user, 'products' => $products,  ]);
+    }
+    
+    if($sort == ""){
+      $products = Product::where('user_id', $user->id)
+        ->where('status', 1)
+        ->orderBy('id', 'desc')
+        ->paginate(50);
+
+    }else {			
+      $products = Product::where('user_id', $user->id)
+        ->where('status', 1)
+        ->orderBy($type, $sort)
+        ->paginate(50);
+    }
+
+		return view('content.dashboard.product-list',  ['user' => $user, 'products' => $products,'sort' => $sort, 'type' => $type ]);
   }
+
+  public function get_all_products() {
+		$user = Auth::user();
+		$products = Product::select('id')->where('user_id', $user->id)->where('status', 1)->get();
+		
+    return Response::json(['products' => $products], 200);
+	}
+
+  public function delete_products(Request $request) {
+		$product_ids = json_decode($request['product_ids']);
+
+    foreach(array_chunk($product_ids, 500) as $chunked_array) {
+			Product::whereIn('id', $chunked_array)->delete();
+		};
+    
+    return Response::json(200);
+	}
 
   public function product_add()
   {
@@ -130,8 +182,8 @@ class ProductController extends Controller
         'asin' => $product->asin,
     ];
 
-    // Mail::to($details['email'])
-    //     ->send(new \App\Mail\AlertMail($details));
+    Mail::to($details['email'])
+        ->send(new \App\Mail\AlertMail($details));
 
     if ($product->product_price_with_shipping_fee == 0) {
         $new_register_price = $product->rakuten_price;
@@ -177,10 +229,10 @@ class ProductController extends Controller
 		$product->register_price = $request['register_price'];
 		$product->target_price = $request['target_price'];
 
-    if($request('shop_type') == "yahoo") {
+    if($request['shop_type'] == "yahoo") {
       $product->yahoo_shop_url = "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3546031&pid=888145296&vc_url='" . urlencode($request['yahoo_shop_url']);
     } 
-    if($request('shop_type') == "rakuten") {
+    if($request['shop_type'] == "rakuten") {
       $product->yahoo_shop_url = $request['rakuten_shop_url'];
     } 
 
