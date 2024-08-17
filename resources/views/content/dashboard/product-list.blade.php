@@ -113,11 +113,11 @@
                       </td>
                       <td style="text-align: center;">
                         <a href="{{$product['yahoo_shop_url']}}" target="_blank" rel="noopener noreferrer">
-                          {{ (int)$product['yahoo_price'] ?? 'NA' }}
+                          ￥{{ (int)$product['yahoo_price'] ?? 'NA' }}
                         </a>
                         <br>
                         <a href="{{$product['rakuten_shop_url']}}" target="_blank" rel="noopener noreferrer">
-                          {{ (int)$product['rakuten_price'] ?? 'NA' }}
+                          ￥{{ (int)$product['rakuten_price'] ?? 'NA' }}
                         </a>
                       </td>
                       <td style="text-align: center;">

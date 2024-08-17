@@ -182,8 +182,8 @@ class ProductController extends Controller
         'asin' => $product->asin,
     ];
 
-    // Mail::to($details['email'])
-    //     ->send(new \App\Mail\AlertMail($details));
+    Mail::to($details['email'])
+        ->send(new \App\Mail\AlertMail($details));
 
     if ($product->product_price_with_shipping_fee == 0) {
         $new_register_price = $product->rakuten_price;
