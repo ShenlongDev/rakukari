@@ -21,7 +21,6 @@ class Product extends Model
         'target_price',
         'yahoo_price',
         'rakuten_price',
-        'product_price_with_shipping_fee',
         'yahoo_shop_url',
         'rakuten_shop_url',
         'status',

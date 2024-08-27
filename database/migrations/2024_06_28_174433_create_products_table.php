@@ -22,7 +22,6 @@ return new class extends Migration
             $table->decimal('target_price', 10, 2)->nullable();
             $table->decimal('yahoo_price', 10, 2)->nullable();
             $table->decimal('rakuten_price', 10, 2)->nullable();
-            $table->decimal('product_price_with_shipping_fee', 10, 2)->nullable();
             $table->string('yahoo_shop_url')->nullable();
             $table->string('rakuten_shop_url')->nullable();
             $table->boolean('status')->default(false);

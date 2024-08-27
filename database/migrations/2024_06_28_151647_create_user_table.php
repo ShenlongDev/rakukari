@@ -19,9 +19,6 @@ return new class extends Migration
             $table->string('role')->nullable();
             $table->string('phone_number')->nullable();
             $table->decimal('product_register_percent', 5, 2)->nullable();
-            $table->decimal('product_min_price', 8, 2)->nullable();
-            $table->decimal('product_max_price', 8, 2)->nullable();
-            $table->boolean('shipping_fee_include')->default(false);
             $table->string('ng_keyword')->nullable();
             $table->boolean('is_tracking')->default(false);
             $table->boolean('is_permitted')->default(false);

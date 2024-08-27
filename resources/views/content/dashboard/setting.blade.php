@@ -32,39 +32,6 @@
                     </div>
                 </div>
                 <div class="mt-3">
-                    <label class="setting-label" for="shipping-radio">
-                        送料
-                    </label>
-                    <div id="shipping-radio" class="d-flex justify-content-start gap-3">
-                        <div class="form-check">
-                            <input name="shipping_fee_include" class="form-check-input" type="radio" value="include" {{ $user->shipping_fee_include ? "checked" : ""}} id="shipping-fee-included" />
-                            <label class="form-check-label" for="shipping-fee-included">
-                                含む
-                            </label>
-                        </div>
-                        <div class="form-check">
-                            <input name="shipping_fee_include" class="form-check-input" type="radio" value="without" {{ $user->shipping_fee_include ? "" : "checked"}} id="shipping-fee-without" />
-                            <label class="form-check-label" for="shipping-fee-without">
-                                含まない
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="mt-3 ">
-                    <label class="setting-label" for="price-range">
-                        登録対象価格範囲
-                    </label>
-                    <div id="price-range" class="d-flex justify-content-start align-items-center gap-3">
-                        <input class="form-control" type="number" name="product_min_price" value="{{ old('product_min_price', $user->product_min_price )}}" type="text" placeholder="2000"  />
-                        <span class="setting-label">
-                            円~
-                        </span>
-                        <input class="form-control" type="number" name="product_max_price" value="{{ old('product_max_price', $user->product_max_price )}}" type="text" placeholder="100000"  />
-                        円
-                    </div>
-                </div>
-                <hr class="mt-5">
-                <div class="mt-3">
                     <label class="form-label" for="password-check">YahooShopping API KEY</label>
                     <div class="input-group input-group-merge">
                         <input type="text" class="form-control" name="yahoo_token_one" value="{{ old('yahoo_token_one', $user->yahoo_token_one )}}" />

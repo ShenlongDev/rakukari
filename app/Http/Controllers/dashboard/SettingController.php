@@ -23,14 +23,6 @@ class SettingController extends Controller
 
     $updatedUser = User::find($user->id);
     $updatedUser->ng_keyword = $request['ng_keyword'];
-    if($request['shipping_fee_include'] == 'include') {
-        $updatedUser->shipping_fee_include = true;
-    } else {
-        $updatedUser->shipping_fee_include = false;
-    }
-    
-    $updatedUser->product_min_price = $request['product_min_price'];
-    $updatedUser->product_max_price = $request['product_max_price'];
     $updatedUser->yahoo_token_one = $request['yahoo_token_one'];
     $updatedUser->yahoo_token_two = $request['yahoo_token_two'];
     $updatedUser->yahoo_token_three = $request['yahoo_token_three'];
