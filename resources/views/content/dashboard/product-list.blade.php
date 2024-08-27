@@ -152,6 +152,23 @@
       </div>
     </div>
   </div>
+  
+  <div class="modal fade " id="product_delete" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalFullTitle">本当にデータを削除しますか?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>                    
+        <div class="modal-body">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">いいえ</button>
+          <button type="button" class="btn btn-primary" id="product-delete-submit">はい</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <script src="{{ asset(mix('assets/vendor/libs/jquery/jquery.js')) }}"></script>
 <script>
@@ -219,25 +236,28 @@
       return;
     }
 
-    if (window.confirm('本当にデータを削除しますか?')) {
-      toastr.info('削除操作が進行中です。少々お待ちください。');
-      $.ajax({
-        url: './delete-products',
-        type: 'post',
-        headers: {
-          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },
-        data: {
-          product_ids: JSON.stringify(selected_products)
-        },
-        success: function(response) {
-          localStorage.setItem('is_all', 0);
-          $('input[id="select-all"]').prop('checked', false);
-          location.href = './product-list';
-          toastr.success('データは正常に削除されました。');
-        }
-      });
-    }
+    $("#product_delete").modal('show');
   };
+
+
+  document.getElementById('product-delete-submit').addEventListener('click', function(event) {
+    toastr.info('削除操作が進行中です。少々お待ちください。');
+    $.ajax({
+      url: './delete-products',
+      type: 'post',
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      },
+      data: {
+        product_ids: JSON.stringify(selected_products)
+      },
+      success: function(response) {
+        localStorage.setItem('is_all', 0);
+        $('input[id="select-all"]').prop('checked', false);
+        location.href = './product-list';
+        toastr.success('データは正常に削除されました。');
+      }
+    });
+  });
 </script>
 @endsection
