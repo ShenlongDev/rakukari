@@ -23,28 +23,9 @@
         <div class="card-body">
             <h5 class="card-title text-primary card-page-title">商品追加</h5>
             <div class="mt-3">
-                <label class="setting-label" for="product-code">
-                    製品コード
-                </label>
-                <div id="product-code" class="d-flex justify-content-start gap-3">
-                    <div class="form-check">
-                        <input name="product-code-kind" class="form-check-input" type="radio" value="asin" id="product-code-asin" />
-                        <label class="form-check-label" for="product-code-asin">
-                            ASIN
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input name="product-code-kind" class="form-check-input" type="radio" value="jan" id="product-code-jan" />
-                        <label class="form-check-label" for="product-code-jan">
-                            JAN
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-3">
                 <input class="form-control d-none" type="file" id="csv_file" name="csv_file" accept=".csv">
                 <div class="csv-input-form">
-                    <span id="current_registering_file_name">csvファイルを選択してください。</span>
+                    <span id="current_registering_file_name">ASINリストのcsvファイルを選択してください。</span>
                     <button class="csv-input-form-button btn btn-outline-primary">選択</button>
                 </div>
             </div>
@@ -137,48 +118,35 @@
             
             new_csv_file = event.target.files[0];
             var file_extension = new_csv_file.name.split(".").pop().toLowerCase();
-			var code_kind = $('input[name="product-code-kind"]:checked').val();
-
-            if(! code_kind) {
-				toastr.error('Select the code kind.');
-				return false;
-            }
-
+			
 			if ($.inArray(file_extension, ["csv"]) === -1) {
 				toastr.error('CSVファイルを選択してください。');
 				return false;
 			}
 			var asinCheck = /^(B[\dA-Z]{9}|\d{9}(X|\d))$/;
-			var janCheck = /^(\d{13})?$/;
 
             new_csv_file_rows = [];
             if (new_csv_file !== undefined) {
 				reader = new FileReader();
 				reader.onload = function (event) {
 					var csv_file_content = event.target.result.split(/\n/);
-                    
-					if(code_kind == "asin") {							
-						for (const content_row of csv_file_content) {
-							let asin_code = content_row.split('"');
 
-							if (asinCheck.test(asin_code[1])) {
-								new_csv_file_rows.push(asin_code[1]);
-							} else {
-								toastr.error("無効な入力値が含まれています。")
-							}
-						}
-					} else {
-						for (const content_row of csv_file_content) {
-							let jan_code = parseFloat(content_row)
-							if (janCheck.test(jan_code)) {
-									new_csv_file_rows.push(jan_code);
-							} else {
-								toastr.error("無効な入力値が含まれています。")
-							}
+					var asin_error_check_result = false;
+					for (const content_row of csv_file_content) {
+						let asin_code = content_row.split('"');
+
+						if (asinCheck.test(asin_code[1])) {
+							new_csv_file_rows.push(asin_code[1]);
+						} else {
+							asin_error_check_result = true;
 						}
 					}
 
-					if (asinCheck.test(new_csv_file_rows[0]) || janCheck.test(new_csv_file_rows[0]))  { 
+					if(asin_error_check_result) {
+						toastr.error("無効な入力値が含まれています。");
+					}
+                    
+					if (asinCheck.test(new_csv_file_rows[0]))  { 
                         // //////////////////////////
                     } else {
                         new_csv_file_rows.shift(); 
@@ -276,7 +244,6 @@
 			type: "post",
 			data: {
 				user_id: user_id,
-				code_kind: $('input[name="product-code-kind"]:checked').val(),
 				product_codes: JSON.stringify(new_register_possible_csv_data),
 			},
 		});

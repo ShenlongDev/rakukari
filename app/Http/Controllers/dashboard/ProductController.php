@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Response;
 use ZipArchive;
-
+use Illuminate\Support\Facades\Mail;
 
 
 class ProductController extends Controller
@@ -176,7 +176,6 @@ class ProductController extends Controller
         'target_price' => $product->target_price,
         'yahoo_price' => $product->yahoo_price,
         'rakuten_price' => $product->rakuten_price,
-        'product_price_with_shipping_fee' => $product->product_price_with_shipping_fee,
         'yahoo_shop_url' => $product->yahoo_shop_url,
         'rakuten_shop_url' => $product->rakuten_shop_url,
         'asin' => $product->asin,
@@ -185,11 +184,7 @@ class ProductController extends Controller
     Mail::to($details['email'])
         ->send(new \App\Mail\AlertMail($details));
 
-    if ($product->product_price_with_shipping_fee == 0) {
-        $new_register_price = $product->rakuten_price;
-    } else {
-        $new_register_price = min($product->product_price_with_shipping_fee, $product->rakuten_price);
-    }
+    $new_register_price = min($product->yahoo_price, $product->rakuten_price);
 
     $product->register_price = $new_register_price;
     $product->target_price = round($new_register_price * $user->product_register_percent / 100);

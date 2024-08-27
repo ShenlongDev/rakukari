@@ -12,6 +12,7 @@
 
 @section('page-script')
 <script src="{{asset('assets/js/dashboards-analytics.js')}}"></script>
+<script src="{{asset('assets/js/ui-modals.js')}}"></script>
 @endsection
 
 
@@ -34,7 +35,7 @@
                 <input type="text" class="form-control" id="email" name="email" value="{{ old('email', $user->email) }}" placeholder="info@rakukari.com">
               </div>
               <div class="d-flex justify-content-end">
-                <button type="submit" id="profile-submit" class="btn btn-primary d-grid">
+                <button type="submit" id="profile-update-check" class="btn btn-primary d-grid">
                   更新
                 </button>
               </div>
@@ -59,11 +60,44 @@
                 </div>
               </div>
               <div class="d-flex justify-content-end">
-                <button type="submit" id="password-submit" class="btn btn-primary d-grid">
+                <button type="submit" id="password-update-check" class="btn btn-primary d-grid">
                   パスワード更新
                 </button>
               </div>
             </form>
+          </div>
+          <div class="modal fade " id="profile_update" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="modalFullTitle">プロフィールを更新します。</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>                    
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">いいえ</button>
+                  <button type="button" class="btn btn-primary" id="profile-update-submit">はい</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal fade " id="password_update" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="modalFullTitle">パスワードを更新します。</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>                    
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">いいえ</button>
+                  <button type="button" class="btn btn-primary" id="password-update-submit">はい</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -71,9 +105,9 @@
   </div>
 </div>
 <script>
-  document.getElementById('profile-submit').addEventListener('click', function(event) {
+
+  document.getElementById('profile-update-check').addEventListener('click', function(event) {
     event.preventDefault();
-    var profileForm = document.getElementById('profile-form');
     var email = document.getElementById('email').value;
     var name = document.getElementById('name').value;
     
@@ -81,12 +115,16 @@
       toastr.warning("すべてのフィールドに入力してください。");
       return;
     } 
+    $("#profile_update").modal('show');
+  });
+
+  document.getElementById('profile-update-submit').addEventListener('click', function(event) {
+    var profileForm = document.getElementById('profile-form');
     profileForm.submit();
   });
 
-  document.getElementById('password-submit').addEventListener('click', function(event) {
+  document.getElementById('password-update-check').addEventListener('click', function(event) {
     event.preventDefault();
-    var passwordForm = document.getElementById('password-form');
     var password = document.getElementById('password').value;
     var passwordCheck = document.getElementById('password-check').value;
     
@@ -98,6 +136,11 @@
       toastr.warning("確認パスワードが一致しません。");
       return;
     }
+    $("#password_update").modal('show');
+  });
+
+  document.getElementById('password-update-submit').addEventListener('click', function(event) {
+    var passwordForm = document.getElementById('password-form');
     passwordForm.submit();
   });
 </script>
