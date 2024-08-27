@@ -25,7 +25,7 @@
             <div class="mt-3">
                 <input class="form-control d-none" type="file" id="csv_file" name="csv_file" accept=".csv">
                 <div class="csv-input-form">
-                    <span id="current_registering_file_name">csvファイルを選択してください。</span>
+                    <span id="current_registering_file_name">ASINリストのcsvファイルを選択してください。</span>
                     <button class="csv-input-form-button btn btn-outline-primary">選択</button>
                 </div>
             </div>
