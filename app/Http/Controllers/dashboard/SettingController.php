@@ -26,6 +26,15 @@ class SettingController extends Controller
     $updatedUser->yahoo_token_one = $request['yahoo_token_one'];
     $updatedUser->yahoo_token_two = $request['yahoo_token_two'];
     $updatedUser->yahoo_token_three = $request['yahoo_token_three'];
+    $updatedUser->rakuten_app_id_one = $request['rakuten_app_id_one'];
+    $updatedUser->rakuten_app_id_two = $request['rakuten_app_id_two'];
+    $updatedUser->rakuten_app_id_three = $request['rakuten_app_id_three'];
+    $updatedUser->aws_refresh_token = $request['aws_refresh_token'];
+    $updatedUser->aws_client_id = $request['aws_client_id'];
+    $updatedUser->aws_client_secret = $request['aws_client_secret'];
+    $updatedUser->aws_access_key = $request['aws_access_key'];
+    $updatedUser->aws_access_secret_key = $request['aws_access_secret_key'];
+    $updatedUser->aws_access_role_arn = $request['aws_access_role_arn'];
     $updatedUser->save();
 
     return view('content.dashboard.setting', ['user' => $updatedUser]);

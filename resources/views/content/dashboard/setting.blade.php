@@ -31,6 +31,47 @@
                         <p class="mt-1 text-danger">半角スペース区切りでAND条件として複数登録可</p>
                     </div>
                 </div>
+                <hr class="my-5">                
+                <div class="mt-3">
+                    <label class="form-label">AWS SP-API KEY</label>
+                    <div class="mt-3">
+                      <label class="form-label">AWS REFRESH TOKEN</label>
+                      <div class="input-group input-group-merge">
+                          <input type="text" class="form-control" name="aws_refresh_token" value="{{ old('aws_refresh_token', $user->aws_refresh_token )}}" />
+                      </div>
+                      <div class="mt-2">
+                        <label class=" form-label">SELLING PARTNER APP CLIENT ID</label>
+                        <div class="input-group input-group-merge">
+                            <input type="text" class="form-control" name="aws_client_id" value="{{ old('aws_client_id', $user->aws_client_id )}}" />
+                        </div>
+                      </div>
+                      <div class="mt-2 ">
+                        <label class=" form-label">SELLING PARTNER APP CLIENT SECRET</label>
+                        <div class="input-group input-group-merge">
+                            <input type="text" class="form-control" name="aws_client_secret" value="{{ old('aws_client_secret', $user->aws_client_secret )}}" />
+                        </div>
+                      </div>
+                      <div class="mt-2">
+                        <label class=" form-label">AWS ACCESS KEY ID</label>
+                        <div class="input-group input-group-merge">
+                            <input type="text" class="form-control" name="aws_access_key" value="{{ old('aws_access_key', $user->aws_access_key )}}" />
+                        </div>
+                      </div>
+                      <div class="mt-2">
+                        <label class=" form-label">AWS SECRET ACCESS KEY</label>
+                        <div class="input-group input-group-merge">
+                            <input type="text" class="form-control" name="aws_access_secret_key" value="{{ old('aws_access_secret_key', $user->aws_access_secret_key )}}" />
+                        </div>
+                      </div>
+                      <div class="mt-2">
+                        <label class=" form-label">AWS SELLING PARTNER ROLE</label>
+                        <div class="input-group input-group-merge">
+                            <input type="text" class="form-control" name="aws_access_role_arn" value="{{ old('aws_access_role_arn', $user->aws_access_role_arn )}}" />
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <hr class="my-5">
                 <div class="mt-3">
                     <label class="form-label">YahooShopping API KEY</label>
                     <div class="input-group input-group-merge">
@@ -43,10 +84,17 @@
                         <input type="text" class="form-control" name="yahoo_token_three" value="{{ old('yahoo_token_three', $user->yahoo_token_three )}}" />
                     </div>
                 </div>
+                <hr class="my-5">
                 <div class="mt-3">
                     <label class="form-label">Rakuten APP ID</label>
                     <div class="input-group input-group-merge">
-                        <input type="text" class="form-control" name="rakuten_app_id" value="{{ old('rakuten_app_id', $user->rakuten_app_id )}}" />
+                        <input type="text" class="form-control" name="rakuten_app_id_one" value="{{ old('rakuten_app_id_one', $user->rakuten_app_id_one )}}" />
+                    </div>
+                    <div class="mt-2 input-group input-group-merge">
+                        <input type="text" class="form-control" name="rakuten_app_id_two" value="{{ old('rakuten_app_id_two', $user->rakuten_app_id_two )}}" />
+                    </div>
+                    <div class="mt-2 input-group input-group-merge">
+                        <input type="text" class="form-control" name="rakuten_app_id_three" value="{{ old('rakuten_app_id_three', $user->rakuten_app_id_three )}}" />
                     </div>
                 </div>
                 <div class="mt-3 d-flex justify-content-end">
