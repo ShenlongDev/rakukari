@@ -88,42 +88,9 @@ class ProductController extends Controller
     $aws_access_role_arn = $user["aws_access_role_arn"];
 
 
-    $options = [
-      'refresh_token' => $refresh_token, 
-      'client_id' => $aws_client_id,
-      'client_secret' => $aws_client_secret,
-      'region' => \ClouSale\AmazonSellingPartnerAPI\SellingPartnerRegion::$FAR_EAST, // or NORTH_AMERICA / FAR_EAST
-      'access_key' => $aws_access_key,
-      'secret_key' => $aws_access_secret_key,
-      'endpoint' => \ClouSale\AmazonSellingPartnerAPI\SellingPartnerEndpoint::$FAR_EAST, // or NORTH_AMERICA / FAR_EAST
-      'role_arn' => $aws_access_role_arn
-    ];
-    $accessToken = \ClouSale\AmazonSellingPartnerAPI\SellingPartnerOAuth::getAccessTokenFromRefreshToken(
-        $options['refresh_token'],
-        $options['client_id'],
-        $options['client_secret']
-    );
-    $assumedRole = \ClouSale\AmazonSellingPartnerAPI\AssumeRole::assume(
-        $options['region'],
-        $options['access_key'],
-        $options['secret_key'],
-        $options['role_arn'],
-    );
-    $config = \ClouSale\AmazonSellingPartnerAPI\Configuration::getDefaultConfiguration();
-    $config->setHost($options['endpoint']);
-    $config->setAccessToken($accessToken);
-    $config->setAccessKey($assumedRole->getAccessKeyId());
-    $config->setSecretKey($assumedRole->getSecretAccessKey());
-    $config->setRegion($options['region']);
-    $config->setSecurityToken($assumedRole->getSessionToken());
-    $apiInstance = new \ClouSale\AmazonSellingPartnerAPI\Api\CatalogApi($config);
-    $marketplace_id = 'A1VC38T7YXB528';
-    $asin = 'B0002ZFTJA';
-    
-    try {
-      $result = $apiInstance->getCatalogItem($marketplace_id, $asin);
+    if($refresh_token != "" && $aws_client_id != "" && $aws_client_secret != "" && $aws_access_key != "" && $aws_access_secret_key != "" && $aws_access_role_arn != "") {
       return Response::json(["check" => true], 200);
-    } catch (\Throwable $th) {
+    } else {
       return Response::json(["check" => false], 500);
     }
 	}
