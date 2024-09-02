@@ -142,9 +142,9 @@
 						}
 					}
 
-					if(asin_error_check_result) {
-						toastr.error("無効な入力値が含まれています。");
-					}
+					// if(asin_error_check_result) {
+					// 	toastr.error("無効な入力値が含まれています。");
+					// }
                     
 					if (asinCheck.test(new_csv_file_rows[0]))  { 
                         // //////////////////////////
@@ -182,7 +182,7 @@
 			checkUpdatedProductRegisterStatus();
 			setInterval(checkUpdatedProductRegisterStatus, 1000);
 			$('#current_registering_file_name').html(user.current_registering_file_name);
-			$('#current_to_register_product_count').html(user.current_registering_product_count);
+			$('#current_to_register_product_count').html(user.current_file_register_count);
 			$('.csv-input-form').attr('disabled', true);
 			$('#button_start_register_csv_data').attr('disabled', true);
 			$('#button_pause_register_csv_data').attr('disabled', false);
@@ -198,6 +198,28 @@
 		}
 
 		if (!new_csv_file_rows.length) return;
+
+		
+
+		await $.ajax({
+			url: './check-user-selling-partner-api-information-validation',
+			headers: {
+				'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+			},
+			type: 'post',
+			success: function(response) {
+				if(!response.check == true) {
+					toastr.error('AWS情報が正しくありません。');
+					return;
+				}
+			},
+			error: function(response) {
+				toastr.error('AWS情報が正しくありません。');
+				return;
+            }
+		});
+		
+		
 
 		await $.ajax({
 			url: './get-registered-products-count',

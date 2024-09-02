@@ -9,6 +9,8 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+
+     
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -25,7 +27,15 @@ return new class extends Migration
             $table->string('yahoo_token_one')->nullable();
             $table->string('yahoo_token_two')->nullable();
             $table->string('yahoo_token_three')->nullable();
-            $table->string('rakuten_app_id')->nullable();
+            $table->string('rakuten_app_id_one')->nullable();
+            $table->string('rakuten_app_id_two')->nullable();
+            $table->string('rakuten_app_id_three')->nullable();
+            $table->string('aws_refresh_token', 512)->nullable();
+            $table->string('aws_client_id')->nullable();
+            $table->string('aws_client_secret')->nullable();
+            $table->string('aws_access_key')->nullable();
+            $table->string('aws_access_secret_key')->nullable();
+            $table->string('aws_access_role_arn')->nullable();
             $table->string('is_registering')->default('stop');
             $table->string('current_registering_file_name')->nullable();
             $table->integer('current_file_register_count')->nullable();
