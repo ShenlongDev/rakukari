@@ -35,36 +35,36 @@
                 <div class="mt-3">
                     <label class="form-label">AWS SP-API KEY</label>
                     <div class="mt-3">
-                      <label class="form-label">Refresh Token</label>
+                      <label class="form-label">AWS REFRESH TOKEN</label>
                       <div class="input-group input-group-merge">
                           <input type="text" class="form-control" name="aws_refresh_token" value="{{ old('aws_refresh_token', $user->aws_refresh_token )}}" />
                       </div>
                       <div class="mt-2">
-                        <label class=" form-label">AWS Client ID</label>
+                        <label class=" form-label">SELLING PARTNER APP CLIENT ID</label>
                         <div class="input-group input-group-merge">
                             <input type="text" class="form-control" name="aws_client_id" value="{{ old('aws_client_id', $user->aws_client_id )}}" />
                         </div>
                       </div>
                       <div class="mt-2 ">
-                        <label class=" form-label">AWS Client Secret</label>
+                        <label class=" form-label">SELLING PARTNER APP CLIENT SECRET</label>
                         <div class="input-group input-group-merge">
                             <input type="text" class="form-control" name="aws_client_secret" value="{{ old('aws_client_secret', $user->aws_client_secret )}}" />
                         </div>
                       </div>
                       <div class="mt-2">
-                        <label class=" form-label">AWS Access Key</label>
+                        <label class=" form-label">AWS ACCESS KEY ID</label>
                         <div class="input-group input-group-merge">
                             <input type="text" class="form-control" name="aws_access_key" value="{{ old('aws_access_key', $user->aws_access_key )}}" />
                         </div>
                       </div>
                       <div class="mt-2">
-                        <label class=" form-label">AWS Access Secret Key</label>
+                        <label class=" form-label">AWS SECRET ACCESS KEY</label>
                         <div class="input-group input-group-merge">
                             <input type="text" class="form-control" name="aws_access_secret_key" value="{{ old('aws_access_secret_key', $user->aws_access_secret_key )}}" />
                         </div>
                       </div>
                       <div class="mt-2">
-                        <label class=" form-label">AWS Access Role ARN</label>
+                        <label class=" form-label">AWS SELLING PARTNER ROLE</label>
                         <div class="input-group input-group-merge">
                             <input type="text" class="form-control" name="aws_access_role_arn" value="{{ old('aws_access_role_arn', $user->aws_access_role_arn )}}" />
                         </div>
