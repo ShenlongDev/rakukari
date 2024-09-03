@@ -208,7 +208,7 @@
 			$('#button_start_register_csv_data').attr('disabled', true);
 			$('#button_pause_register_csv_data').attr('disabled', false);
 			$('#button_end_register_csv_data').attr('disabled', false);
-			
+
 			if(is_registering == "pause") {
 				$('#button_pause_register_csv_data').html("再開");
 			} else if (is_registering == "register") {
@@ -264,15 +264,16 @@
 			return;
 		}
 
-		if (Number(registered_product_count) + Number(new_csv_file_rows.length) > 5000) {
-			var register_possible_count = 5000 - Number(registered_product_count);
-			toastr.info(registered_product_count + '件登録していますので' + register_possible_count + '件登録を開始します。');
-			var new_register_possible_csv_data = new_csv_file_rows.slice(0, register_possible_count);
-		} else {
-			toastr.info(registered_product_count + '件登録していますので' + new_csv_file_rows.length + '件登録を開始します。');
-			var new_register_possible_csv_data = new_csv_file_rows;
-		}
- 
+		// if (Number(registered_product_count) + Number(new_csv_file_rows.length) > 5000) {
+		// 	var register_possible_count = 5000 - Number(registered_product_count);
+		// 	toastr.info(registered_product_count + '件登録していますので' + register_possible_count + '件登録を開始します。');
+		// 	var new_register_possible_csv_data = new_csv_file_rows.slice(0, register_possible_count);
+		// } else {
+		// 	toastr.info(registered_product_count + '件登録していますので' + new_csv_file_rows.length + '件登録を開始します。');
+		// 	var new_register_possible_csv_data = new_csv_file_rows;
+		// }
+		
+		var new_register_possible_csv_data = new_csv_file_rows;
 		$('#current_to_register_product_count').html(new_register_possible_csv_data.length);
 
 		let new_csv_file_information = {
