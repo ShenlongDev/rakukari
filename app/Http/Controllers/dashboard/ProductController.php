@@ -112,7 +112,7 @@ class ProductController extends Controller
   public function get_registered_products_count(Request $request) {
 		$user = User::find(Auth::user()->id);
 
-    $registered_product_count = Product::where('user_id', $user->id)->count();
+    $registered_product_count = Product::where('user_id', $user->id)::where('status', true)->count();
     
     return Response::json(['registered_product_count' => $registered_product_count], 200);
 	}

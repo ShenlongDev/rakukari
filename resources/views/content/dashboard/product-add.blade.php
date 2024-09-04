@@ -259,7 +259,7 @@
 			}
 		});
 		
-		if (Number(registered_product_count) > 4999) {
+		if (Number(registered_product_count) >= 5000) {
 			toastr.error('5000件（登録上限数）登録しております。登録済みの商品を削除して再度お試しください。');
 			return;
 		}
