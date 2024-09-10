@@ -11,9 +11,52 @@ use Illuminate\Support\Facades\Auth;
 class SettingController extends Controller
 {
 
-  public function setting_view()
+  public function setting_view(Request $request)
   {
     $user = Auth::user();
+
+    $oauth_code = $request->spapi_oauth_code;
+    // $selling_partner_id = $request->selling_partner_id;
+    
+    if($oauth_code != ''){
+      
+      try {
+        $baseUrl = 'https://api.amazon.com/auth/o2/token';
+        $payload = [
+            'grant_type' => 'authorization_code',
+            'code' => $oauth_code,
+            'client_id' => env('SELLING_PARTNER_APP_CLIENT_ID'),
+            'client_secret' => env('SELLING_PARTNER_APP_CLIENT_SECRET')
+        ];
+
+        $options = [
+            'http' => [
+                'method' => 'POST',
+                'header' => 'Content-Type: application/x-www-form-urlencoded',
+                'content'=> http_build_query($payload),
+                'ignore_errors'=>true
+            ],
+        ];
+
+        $context = stream_context_create($options);
+        if($response= file_get_contents($baseUrl,false,$context)){
+          $data = json_decode($response,true);
+          // 有効期限
+          $hash['expires'] = isset($data['expires_in'])?$data['expires_in']:NULL;
+          $hash['accessToken'] = isset($data['access_token'])?$data['access_token']:NULL;
+          $hash['refreshToken'] = isset($data['refresh_token'])?$data['refresh_token']:NULL;
+
+          $updatedUser = User::find($user->id);
+          $updatedUser->sp_api_refresh_token = $hash['refreshToken'];
+          $updatedUser->sp_api_token_get_date = date('Y-m-d H:i:s');
+          $updatedUser->save();
+        }
+        return view('content.dashboard.setting', ['user' => $updatedUser]);
+      } catch (\Throwable $th) {
+        throw $th;
+      }
+    }
+
     return view('content.dashboard.setting', ['user' => $user]);
   }
   
@@ -29,12 +72,6 @@ class SettingController extends Controller
     $updatedUser->rakuten_app_id_one = $request['rakuten_app_id_one'];
     $updatedUser->rakuten_app_id_two = $request['rakuten_app_id_two'];
     $updatedUser->rakuten_app_id_three = $request['rakuten_app_id_three'];
-    $updatedUser->aws_refresh_token = $request['aws_refresh_token'];
-    $updatedUser->aws_client_id = $request['aws_client_id'];
-    $updatedUser->aws_client_secret = $request['aws_client_secret'];
-    $updatedUser->aws_access_key = $request['aws_access_key'];
-    $updatedUser->aws_access_secret_key = $request['aws_access_secret_key'];
-    $updatedUser->aws_access_role_arn = $request['aws_access_role_arn'];
     $updatedUser->save();
 
     return view('content.dashboard.setting', ['user' => $updatedUser]);

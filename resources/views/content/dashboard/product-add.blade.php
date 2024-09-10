@@ -74,7 +74,7 @@
                 <button class="btn btn-outline-primary"  id="button_pause_register_csv_data" onclick="onClickPauseOrResumeRegisterCSVDataHandle();">
                     一時停止
                 </button>
-                <button class="btn btn-outline-primary" id="button_end_register_csv_data" onclick="onClickEndRegisterCSVDataHandle();">
+                <button class="btn btn-outline-primary" id="button_end_register_csv_data" onclick="onShowStopConfirmModal();">
                     処理終了
                 </button>
             </div>
@@ -82,6 +82,24 @@
       </div>
     </div>
   </div>
+  
+  <div class="modal fade " id="register_stop_confirm_modal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+	  <div class="modal-content">
+		<div class="modal-header">
+		  <h5 class="modal-title" id="modalFullTitle">処理終了します。よろしいですか？</h5>
+		  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+		</div>                    
+		<div class="modal-body">
+		</div>
+		<div class="modal-footer">
+		  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">いいえ</button>
+		  <button type="button" class="btn btn-primary" id="register-stop-submit">はい</button>
+		</div>
+	  </div>
+	</div>
+</div>
+
 </div>
 
 <script src="{{ asset(mix('assets/vendor/libs/jquery/jquery.js')) }}"></script>
@@ -103,6 +121,9 @@
 	$(document).ready(function() {
 
         $('.csv-input-form').on('click', function(event) {
+			if(is_registering != "stop")  {
+				return;
+			}
             let csv_file_input = $('#csv_file');
             csv_file_input.value = "";
             csv_file_input.click();
@@ -178,7 +199,7 @@
 		$('#button_pause_register_csv_data').attr('disabled', true);
 		$('#button_end_register_csv_data').attr('disabled', true);
 
-		if (is_registering == "register") {
+		if (is_registering == "register" || is_registering == "pause" ) {
 			checkUpdatedProductRegisterStatus();
 			setInterval(checkUpdatedProductRegisterStatus, 1000);
 			$('#current_registering_file_name').html(user.current_registering_file_name);
@@ -187,6 +208,12 @@
 			$('#button_start_register_csv_data').attr('disabled', true);
 			$('#button_pause_register_csv_data').attr('disabled', false);
 			$('#button_end_register_csv_data').attr('disabled', false);
+
+			if(is_registering == "pause") {
+				$('#button_pause_register_csv_data').html("再開");
+			} else if (is_registering == "register") {
+				$('#button_pause_register_csv_data').html("一時停止");
+			}
 		}
 	});
 
@@ -197,29 +224,7 @@
 			return;
 		}
 
-		if (!new_csv_file_rows.length) return;
-
-		
-
-		await $.ajax({
-			url: './check-user-selling-partner-api-information-validation',
-			headers: {
-				'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-			},
-			type: 'post',
-			success: function(response) {
-				if(!response.check == true) {
-					toastr.error('AWS情報が正しくありません。');
-					return;
-				}
-			},
-			error: function(response) {
-				toastr.error('AWS情報が正しくありません。');
-				return;
-            }
-		});
-		
-		
+		if (!new_csv_file_rows.length) return;	
 
 		await $.ajax({
 			url: './get-registered-products-count',
@@ -232,20 +237,26 @@
 			}
 		});
 		
-		if (Number(registered_product_count) > 4999) {
+		if (Number(registered_product_count) >= 5000) {
 			toastr.error('5000件（登録上限数）登録しております。登録済みの商品を削除して再度お試しください。');
 			return;
 		}
 
-		if (Number(registered_product_count) + Number(new_csv_file_rows.length) > 5000) {
-			var register_possible_count = 5000 - Number(registered_product_count);
-			toastr.info(registered_product_count + '件登録していますので' + register_possible_count + '件登録を開始します。');
-			var new_register_possible_csv_data = new_csv_file_rows.slice(0, register_possible_count);
-		} else {
-			toastr.info(registered_product_count + '件登録していますので' + new_csv_file_rows.length + '件登録を開始します。');
-			var new_register_possible_csv_data = new_csv_file_rows;
+		if((user.sp_api_refresh_token == null) || (user.sp_api_refresh_token == "")) {
+			toastr.error('セラーセントラルに接続してください。');
+			return;
 		}
- 
+
+		// if (Number(registered_product_count) + Number(new_csv_file_rows.length) > 5000) {
+		// 	var register_possible_count = 5000 - Number(registered_product_count);
+		// 	toastr.info(registered_product_count + '件登録していますので' + register_possible_count + '件登録を開始します。');
+		// 	var new_register_possible_csv_data = new_csv_file_rows.slice(0, register_possible_count);
+		// } else {
+		// 	toastr.info(registered_product_count + '件登録していますので' + new_csv_file_rows.length + '件登録を開始します。');
+		// 	var new_register_possible_csv_data = new_csv_file_rows;
+		// }
+		
+		var new_register_possible_csv_data = new_csv_file_rows;
 		$('#current_to_register_product_count').html(new_register_possible_csv_data.length);
 
 		let new_csv_file_information = {
@@ -332,13 +343,6 @@
 		}	
 	}
 
-	async function onClickEndRegisterCSVDataHandle() {
-		await changeRegisteringStatus('stop');
-		await resetProductRegister();
-		location.href = './product-add'; 
-	}
-
-
 	async function resetProductRegister() {
 		try {
 			$.ajax({
@@ -359,6 +363,8 @@
 	}
 
     async function changeRegisteringStatus(status) {
+		is_registering = status;	
+
 		await $.ajax({
 			url: '/change-registering-status',
 			type: 'get',
@@ -368,7 +374,21 @@
 		});
     }
     
-    
+	
+	async function onShowStopConfirmModal() {		
+		$("#register_stop_confirm_modal").modal('show');
+	}
+  
+    document.getElementById('register-stop-submit').addEventListener('click', async function (event) {
+		await changeRegisteringStatus('stop');
+		await resetProductRegister();
+		location.href = './product-add'; 
+    });
+
+	
 </script>
 @endsection
+
+
+
 

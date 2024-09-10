@@ -30,12 +30,8 @@ return new class extends Migration
             $table->string('rakuten_app_id_one')->nullable();
             $table->string('rakuten_app_id_two')->nullable();
             $table->string('rakuten_app_id_three')->nullable();
-            $table->string('aws_refresh_token', 512)->nullable();
-            $table->string('aws_client_id')->nullable();
-            $table->string('aws_client_secret')->nullable();
-            $table->string('aws_access_key')->nullable();
-            $table->string('aws_access_secret_key')->nullable();
-            $table->string('aws_access_role_arn')->nullable();
+            $table->string('sp_api_refresh_token', 512)->nullable();
+            $table->string('sp_api_token_get_date')->nullable();
             $table->string('is_registering')->default('stop');
             $table->string('current_registering_file_name')->nullable();
             $table->integer('current_file_register_count')->nullable();

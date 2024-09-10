@@ -77,57 +77,6 @@ class ProductController extends Controller
     return Response::json(200);
 	}
 
-  public function check_user_selling_partner_api_information_validation(Request $request) {
-    $user = User::find(Auth::user()->id);
-
-    $refresh_token = $user["aws_refresh_token"];
-    $aws_client_id = $user["aws_client_id"];
-    $aws_client_secret = $user["aws_client_secret"];
-    $aws_access_key = $user["aws_access_key"];
-    $aws_access_secret_key = $user["aws_access_secret_key"];
-    $aws_access_role_arn = $user["aws_access_role_arn"];
-
-
-    $options = [
-      'refresh_token' => $refresh_token, 
-      'client_id' => $aws_client_id,
-      'client_secret' => $aws_client_secret,
-      'region' => \ClouSale\AmazonSellingPartnerAPI\SellingPartnerRegion::$FAR_EAST, // or NORTH_AMERICA / FAR_EAST
-      'access_key' => $aws_access_key,
-      'secret_key' => $aws_access_secret_key,
-      'endpoint' => \ClouSale\AmazonSellingPartnerAPI\SellingPartnerEndpoint::$FAR_EAST, // or NORTH_AMERICA / FAR_EAST
-      'role_arn' => $aws_access_role_arn
-    ];
-    $accessToken = \ClouSale\AmazonSellingPartnerAPI\SellingPartnerOAuth::getAccessTokenFromRefreshToken(
-        $options['refresh_token'],
-        $options['client_id'],
-        $options['client_secret']
-    );
-    $assumedRole = \ClouSale\AmazonSellingPartnerAPI\AssumeRole::assume(
-        $options['region'],
-        $options['access_key'],
-        $options['secret_key'],
-        $options['role_arn'],
-    );
-    $config = \ClouSale\AmazonSellingPartnerAPI\Configuration::getDefaultConfiguration();
-    $config->setHost($options['endpoint']);
-    $config->setAccessToken($accessToken);
-    $config->setAccessKey($assumedRole->getAccessKeyId());
-    $config->setSecretKey($assumedRole->getSecretAccessKey());
-    $config->setRegion($options['region']);
-    $config->setSecurityToken($assumedRole->getSessionToken());
-    $apiInstance = new \ClouSale\AmazonSellingPartnerAPI\Api\CatalogApi($config);
-    $marketplace_id = 'A1VC38T7YXB528';
-    $asin = 'B0002ZFTJA';
-    
-    try {
-      $result = $apiInstance->getCatalogItem($marketplace_id, $asin);
-      return Response::json(["check" => true], 200);
-    } catch (\Throwable $th) {
-      return Response::json(["check" => false], 500);
-    }
-	}
-
   public function product_add()
   {
     $user = Auth::user();
@@ -145,7 +94,7 @@ class ProductController extends Controller
   public function get_registered_products_count(Request $request) {
 		$user = User::find(Auth::user()->id);
 
-    $registered_product_count = Product::where('user_id', $user->id)->count();
+    $registered_product_count = Product::where('user_id', $user->id)->where('status', true)->count();
     
     return Response::json(['registered_product_count' => $registered_product_count], 200);
 	}
