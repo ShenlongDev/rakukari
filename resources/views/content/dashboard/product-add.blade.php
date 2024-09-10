@@ -224,29 +224,7 @@
 			return;
 		}
 
-		if (!new_csv_file_rows.length) return;
-
-		
-
-		await $.ajax({
-			url: './check-user-selling-partner-api-information-validation',
-			headers: {
-				'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-			},
-			type: 'post',
-			success: function(response) {
-				if(!response.check == true) {
-					toastr.error('AWS情報が正しくありません。');
-					return;
-				}
-			},
-			error: function(response) {
-				toastr.error('AWS情報が正しくありません。');
-				return;
-            }
-		});
-		
-		
+		if (!new_csv_file_rows.length) return;	
 
 		await $.ajax({
 			url: './get-registered-products-count',

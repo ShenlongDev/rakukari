@@ -34,7 +34,6 @@ Route::group(['middleware' => ['auth']], function() {
     });
 
     Route::get('/product-list', [ProductController::class, 'product_list_view'])->name('product_list');
-    Route::post('/check-user-selling-partner-api-information-validation', [ProductController::class, 'check_user_selling_partner_api_information_validation'])->name('check_user_selling_partner_api_information_validation');
     Route::get('/product-add', [ProductController::class, 'product_add'])->name('product_add');
     Route::get('/change-product-register-percent', [ProductController::class, 'change_product_register_percent'])->name('change_product_register_percent');
     Route::post('/get-registered-products-count', [ProductController::class, 'get_registered_products_count'])->name('get_registered_products_count');

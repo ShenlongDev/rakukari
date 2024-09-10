@@ -77,24 +77,6 @@ class ProductController extends Controller
     return Response::json(200);
 	}
 
-  public function check_user_selling_partner_api_information_validation(Request $request) {
-    $user = User::find(Auth::user()->id);
-
-    $refresh_token = $user["aws_refresh_token"];
-    $aws_client_id = $user["aws_client_id"];
-    $aws_client_secret = $user["aws_client_secret"];
-    $aws_access_key = $user["aws_access_key"];
-    $aws_access_secret_key = $user["aws_access_secret_key"];
-    $aws_access_role_arn = $user["aws_access_role_arn"];
-
-
-    if($refresh_token != "" && $aws_client_id != "" && $aws_client_secret != "" && $aws_access_key != "" && $aws_access_secret_key != "" && $aws_access_role_arn != "") {
-      return Response::json(["check" => true], 200);
-    } else {
-      return Response::json(["check" => false], 500);
-    }
-	}
-
   public function product_add()
   {
     $user = Auth::user();
