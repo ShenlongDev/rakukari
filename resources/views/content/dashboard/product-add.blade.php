@@ -243,7 +243,7 @@
 		}
 
 		if((user.sp_api_refresh_token == null) || (user.sp_api_refresh_token == "")) {
-			toastr.error('');
+			toastr.error('セラーセントラルに接続してください。');
 			return;
 		}
 
