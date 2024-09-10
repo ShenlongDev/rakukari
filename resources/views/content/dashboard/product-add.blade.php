@@ -242,6 +242,11 @@
 			return;
 		}
 
+		if((user.sp_api_refresh_token == null) || (user.sp_api_refresh_token == "")) {
+			toastr.error('');
+			return;
+		}
+
 		// if (Number(registered_product_count) + Number(new_csv_file_rows.length) > 5000) {
 		// 	var register_possible_count = 5000 - Number(registered_product_count);
 		// 	toastr.info(registered_product_count + '件登録していますので' + register_possible_count + '件登録を開始します。');

@@ -35,40 +35,30 @@
                 <div class="mt-3">
                     <label class="form-label">AWS SP-API KEY</label>
                     <div class="mt-3">
-                      <label class="form-label">AWS REFRESH TOKEN</label>
-                      <div class="input-group input-group-merge">
-                          <input type="text" class="form-control" name="aws_refresh_token" value="{{ old('aws_refresh_token', $user->aws_refresh_token )}}" />
-                      </div>
-                      <div class="mt-2">
-                        <label class=" form-label">SELLING PARTNER APP CLIENT ID</label>
-                        <div class="input-group input-group-merge">
-                            <input type="text" class="form-control" name="aws_client_id" value="{{ old('aws_client_id', $user->aws_client_id )}}" />
+                      @if($user->sp_api_refresh_token == NULL)
+                        <div class="mb-2">
+                          <button type="button" class="btn btn-primary d-grid " onclick="connect_amazon_sellercentral()" >セラーセントラルに移動して接続する</button>
                         </div>
-                      </div>
-                      <div class="mt-2 ">
-                        <label class=" form-label">SELLING PARTNER APP CLIENT SECRET</label>
-                        <div class="input-group input-group-merge">
-                            <input type="text" class="form-control" name="aws_client_secret" value="{{ old('aws_client_secret', $user->aws_client_secret )}}" />
+                      @else
+                        @php
+                          $expires = date('Y-m-d',strtotime($user->sp_api_token_get_date.' +1 year'));
+                          $expires_date = date('Y年m月d日',strtotime($expires));
+                          $diffdays = (strtotime($user->sp_api_token_get_date.' +1 year') - strtotime(date('Y-m-d'))) / (3600*24);
+                        @endphp
+                          <div class="input-group input-group-static my-1">
+                            @if($diffdays<0)
+                              <label class="text-danger">Amazon接続有効期限：{{ $expires_date }} 期限切れ</label>
+                            @elseif($diffdays < 30)
+                              <label class="text-warning"> Amazon接続有効期限：{{ $expires_date }} まもなく期限切れ</label>
+                            @else
+                              <label> Amazon接続有効期限：{{ $expires_date }} </label>
+                            @endif
                         </div>
-                      </div>
-                      <div class="mt-2">
-                        <label class=" form-label">AWS ACCESS KEY ID</label>
-                        <div class="input-group input-group-merge">
-                            <input type="text" class="form-control" name="aws_access_key" value="{{ old('aws_access_key', $user->aws_access_key )}}" />
-                        </div>
-                      </div>
-                      <div class="mt-2">
-                        <label class=" form-label">AWS SECRET ACCESS KEY</label>
-                        <div class="input-group input-group-merge">
-                            <input type="text" class="form-control" name="aws_access_secret_key" value="{{ old('aws_access_secret_key', $user->aws_access_secret_key )}}" />
-                        </div>
-                      </div>
-                      <div class="mt-2">
-                        <label class=" form-label">AWS SELLING PARTNER ROLE</label>
-                        <div class="input-group input-group-merge">
-                            <input type="text" class="form-control" name="aws_access_role_arn" value="{{ old('aws_access_role_arn', $user->aws_access_role_arn )}}" />
-                        </div>
-                      </div>
+                        @if($diffdays<0 || $diffdays < 30)
+                          <button type="button" class="btn btn-warning d-grid" onclick="connect_amazonsellercentral()" >セラーセントラルに移動して再接続</button>
+                          <p>※Amazonアプリ接続の有効期限は1年間です。お手数ですが、有効期限が切れる前に再度接続をお願いいたします。</p>
+                        @endif
+                      @endif
                     </div>
                 </div>
                 <hr class="my-5">
@@ -127,18 +117,25 @@
 
 </div>
 
-
 <script>
-    document.getElementById('setting-update-check').addEventListener('click', function(event) {
-      event.preventDefault();
-      $("#setting_update").modal('show');
-    });
+  const application_id = "amzn1.sp.solution.acf8975f-7f57-4a17-902e-6b07e9f32d41";
   
-    document.getElementById('setting-update-submit').addEventListener('click', function(event) {
-      var settingForm = document.getElementById('setting-form');
-      settingForm.submit();
-    });
-  </script>
+  document.getElementById('setting-update-check').addEventListener('click', function(event) {
+    event.preventDefault();
+    $("#setting_update").modal('show');
+  });
+
+  document.getElementById('setting-update-submit').addEventListener('click', function(event) {
+    var settingForm = document.getElementById('setting-form');
+    settingForm.submit();
+  });
+
+      
+  function connect_amazon_sellercentral(){
+    var connect_url = `https://sellercentral.amazon.co.jp/apps/authorize/consent?application_id=${application_id}&state=stateexample&version=beta`;
+    window.location.href = connect_url;
+  }
+</script>
 @endsection
 
 
