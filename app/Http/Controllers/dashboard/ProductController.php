@@ -280,7 +280,7 @@ class ProductController extends Controller
 
                 // Inject the form into the target element
                 const inject = 
-                    `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
+                    `<form target="_blank" method="get" action="https://yahooraku.xyz/direct-price-update">
                         <div class="form-group">
                             <label for="titles">🥰YAHOORAKU🥰${email}</label>
                             <div style="margin-top: 10px;">
@@ -332,7 +332,7 @@ class ProductController extends Controller
 
                     // Inject the form into the product detail element
                     const inject = 
-                        `<form target="_blank" method="get" action="https://yahookari.com/direct-price-update">
+                        `<form target="_blank" method="get" action="https://yahooraku.xyz/direct-price-update">
                             <div class="form-group">
                                 <label for="titles">🥰YAHOORAKU🥰${email}</label>
                                 <div style="margin-top: 10px;">
