@@ -45,7 +45,7 @@
                 <input class="form-check-input" type="checkbox" id="terms-conditions" name="terms">
                 <label class="form-check-label" for="terms-conditions">
                   利用規約に
-                  <a href="javascript:void(0);">同意</a>
+                  <a href="/terms">同意</a>
                   します。
                 </label>
               </div>

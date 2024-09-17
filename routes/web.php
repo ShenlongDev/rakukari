@@ -7,7 +7,7 @@ use App\Http\Controllers\dashboard\ProfileController;
 use App\Http\Controllers\authentications\AuthController;
 use App\Http\Controllers\dashboard\UserManagementController;
 use App\Http\Controllers\dashboard\HomeController;
-
+use App\Http\Controllers\service\ServiceController;
 
 // authentication
 Route::get('/login', [AuthController::class, 'login_view'])->name('login_view');
@@ -17,6 +17,9 @@ Route::get('/register', [AuthController::class, 'register_view'])->name('registe
 Route::post('/register', [AuthController::class, 'register'])->name('register');
 Route::get('/forgot-password', [AuthController::class, 'forgot_password_view'])->name('forgot_password_view');
 Route::post('/forgot-password', [AuthController::class, 'forgot_password'])->name('forgot_password');
+
+Route::get('/terms', [ServiceController::class, 'terms_of_service_view'])->name('terms_of_service_view');
+
 
 
 Route::group(['middleware' => ['auth']], function() {
