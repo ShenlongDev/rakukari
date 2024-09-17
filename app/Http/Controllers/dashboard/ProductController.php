@@ -168,16 +168,19 @@ class ProductController extends Controller
     
     $product->is_mailed = 1;
 
+    $yahoo_affiliate = "&affiliate_type=vc&affiliate_id=https%3A%2F%2Fck.jp.ap.valuecommerce.com%2Fservlet%2Freferral%3Fsid%3D3546031%26pid%3D889465342%26vc_url%3D";
+    $rakuten_affiliate = "";
+
     $details = [
         'email' => $user->email,
         'name' => $user->name,
         'product_name' => $product->product_name,
         'register_price' => $product->register_price,
         'target_price' => $product->target_price,
-        'yahoo_price' => $product->yahoo_price,
-        'rakuten_price' => $product->rakuten_price,
-        'yahoo_shop_url' => $product->yahoo_shop_url,
-        'rakuten_shop_url' => $product->rakuten_shop_url,
+        'yahoo_price' => intval(str_replace(",", "", $product->yahoo_price)),
+        'rakuten_price' => intval(str_replace(",", "", $product->rakuten_price)),
+        'yahoo_shop_url' => $product->yahoo_shop_url . $yahoo_affiliate,
+        'rakuten_shop_url' => $product->rakuten_shop_url . $rakuten_affiliate,
         'asin' => $product->asin,
     ];
 
