@@ -118,7 +118,7 @@
 </div>
 
 <script>
-  const application_id = "amzn1.sp.solution.acf8975f-7f57-4a17-902e-6b07e9f32d41";
+  const application_id = "amzn1.sp.solution.a27a4114-5239-480e-8d86-2ec19f14f49f";
   
   document.getElementById('setting-update-check').addEventListener('click', function(event) {
     event.preventDefault();

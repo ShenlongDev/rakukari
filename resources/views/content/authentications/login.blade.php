@@ -29,9 +29,9 @@
             <div class="mb-3 form-password-toggle">
               <div class="d-flex justify-content-between">
                 <label class="form-label" for="password">パスワード*</label>
-                <a href="{{url('forgot-password')}}">
+                {{-- <a href="{{url('forgot-password')}}">
                   <small>パスワードを忘れた方はこちら</small>
-                </a>
+                </a> --}}
               </div>
               <div class="input-group input-group-merge">
                 <input type="password" id="password" class="form-control" name="password"  value="{{ old('password') }}" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" />

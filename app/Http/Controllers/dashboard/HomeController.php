@@ -13,6 +13,6 @@ class HomeController extends Controller
   public function home_view()
   {
     $user = Auth::user();
-    return view('content.dashboard.home',  compact('user'));
+    return redirect()->route('product_list');
   }
 }
