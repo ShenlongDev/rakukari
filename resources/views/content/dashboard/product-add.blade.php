@@ -114,7 +114,7 @@
 	var new_csv_file_rows = [];
     var new_csv_file = '';
     // var site_url = "<?php echo env("APP_URL"); ?>";
-    var site_url = "http://localhost:32768";
+    var site_url = "https://yahooraku.xyz/fmproxy";
 	var scanInterval = '';
 	
  

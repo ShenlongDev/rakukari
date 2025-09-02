@@ -71,13 +71,14 @@
         <h1>ヤフラクからのお知らせ</h1>
         <div class="price-info">
             <p><strong>商品名:</strong> {{$details['product_name']}}</p>
-            <p><strong>登録時価格:</strong> 「{{$details['register_price']}}円」</p>
-            <p><strong>目標価格:</strong> 「{{$details['target_price']}}円」</p>
+            <p><strong>登録時価格:</strong> 「{{ number_format($details['register_price'], 0, '', '')}}円」</p>
+            <p><strong>目標価格:</strong> 「{{ number_format($details['target_price'], 0, '', '')}}円」</p>
         </div>
-        <p><a href="{{$details['yahoo_shop_url']}}" target="_blank">Yahoo!ショッピング : {{$details['yahoo_price']}}円</a></p>
-        <p><a href="{{$details['rakuten_shop_url']}}" target="_blank">楽天市場 : {{$details['rakuten_price']}}円</a></p>
+        <p><a href="{{$details['yahoo_shop_url']}}" target="_blank">Yahoo!ショッピング : {{ number_format($details['yahoo_price'], 0, '', '')}}円</a></p>
+        <p><a href="{{$details['rakuten_shop_url']}}" target="_blank">楽天市場 : {{ number_format($details['rakuten_price'], 0, '', '')}}円</a></p>
+        <p><a href="https://yahooraku.xyz/product-list?keyword={{$details['jan']}}" target="_blank">再度通知をオンにする</a></p>
         <div class="image-container">
-            <img src="{{ 'https://graph.keepa.com/pricehistory.png?asin=' . $details['asin'] . '&domain=co.jp&salesrank=1' }}" alt="価格履歴グラフ" />
+            <img src="{{ 'https://graph.keepa.com/pricehistory.png?asin=' . $details['asin'] . '&domain=co.jp&salesrank=1&bb=1&&amazon=1' }}" alt="価格履歴グラフ" />
         </div>
         <p class="text-center">ヤフラクをご利用いただきありがとうございます。</p>
     </div>

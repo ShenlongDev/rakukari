@@ -37,6 +37,8 @@ Route::group(['middleware' => ['auth']], function() {
     });
 
     Route::get('/product-list', [ProductController::class, 'product_list_view'])->name('product_list');
+    Route::get('/product-list/is-mailed', [ProductController::class, 'change_product_mail_notification_status'])->name('change_product_mail_notification_status');
+    Route::get('/product-list/batch-mailed', [ProductController::class, 'batch_mailed'])->name('batch_mailed');
     Route::get('/product-add', [ProductController::class, 'product_add'])->name('product_add');
     Route::get('/change-product-register-percent', [ProductController::class, 'change_product_register_percent'])->name('change_product_register_percent');
     Route::post('/get-registered-products-count', [ProductController::class, 'get_registered_products_count'])->name('get_registered_products_count');
@@ -49,6 +51,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/product-error', [ProductController::class, 'product_error_view'])->name('product_error');
     Route::get('/download-extension', [ProductController::class, 'download_extension'])->name('download_extension');
     
+    Route::get('/update-product-target-price-direct', [ProductController::class, 'update_product_target_price_direct'])->name('update_product_target_price_direct');
     Route::get('/direct-price-update', [ProductController::class, 'direct_price_update'])->name('direct_price_update');
     Route::get('/search-product', [ProductController::class, 'search_product'])->name('search_product');
     Route::post('/get-all-products', [ProductController::class, 'get_all_products'])->name('get_all_products');
